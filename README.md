@@ -102,7 +102,7 @@ src/lib/validate.ts              load-time checks shared by the page and `npm ru
 src/lib/quiz.ts                  quiz builder: answer key = record ID
 src/components/                  Home, StudyView, QuizView, BrowseView, CreditsView, AboutDeck …
 tests/e2e/smoke.mjs              browser checks + screenshots
-.github/workflows/deploy.yml     test + GitHub Pages deploy (active once this folder is its own repo)
+.github/workflows/deploy.yml     test + GitHub Pages deploy on push to main
 ```
 
 See [ROSTER_GUIDE.md](ROSTER_GUIDE.md) for the record format, what counts as a source, and how to record portrait credits
@@ -114,16 +114,12 @@ and permission.
 it from the page's Share menu). To re-publish after changes, run `npm run build && npm run artifact`: it writes the page
 fragment `dist/artifact.html` and `dist/artifact-files.json`, the list of files to publish beside it.
 
-**Its own repository and GitHub Pages:** this session could not create a repository (its GitHub access covers only the
-parent repo). To move the app:
+**GitHub Pages:** `.github/workflows/deploy.yml` runs the unit tests, the roster check, the build and the browser checks
+on every push to `main`, and deploys `dist/` only if all pass. One-time setup: **Settings → Pages → Source: GitHub Actions**
+(Pages on a private repo needs a paid plan). The site will then be at `https://<owner>.github.io/faces-of-the-new-congress/`.
 
-1. Create an empty **public** repository, e.g. `faces-of-the-new-congress`, on github.com (Pages on private repos needs a paid plan).
-2. From a clone of the parent repo:
-   ```bash
-   git subtree split --prefix=faces-of-the-new-congress -b faces-standalone
-   git push https://github.com/<you>/faces-of-the-new-congress.git faces-standalone:main
-   ```
-3. In the new repo: **Settings → Pages → Source: GitHub Actions**. The included workflow tests, builds and deploys on every push to `main`.
+History: the app was built in the `faces-of-the-new-congress/` folder of the course repo `how-unusual-is-my-county` and
+moved here with its commit history on 2026-11-28.
 
 ## Choices made while building
 
@@ -148,7 +144,7 @@ parent repo). To move the app:
 5. **Wikipedia-derived lines** (seat notes, background) are only as good as that page. Spot checks found no errors, but
    they were a sample (see SPOT_CHECKS.md). One random check (TX-22) could not be independently confirmed.
 6. **User testing** has not been run; nothing here is test evidence for the PRD.
-7. **Its own repository and Pages site** need the two owner steps above.
+7. **GitHub Pages** needs the one-time Settings → Pages step above before the first deploy succeeds.
 
 Dev-only note: `npm audit` flags the Vitest test runner (the same pinned major version as the parent repo); it is never
 part of the built site.

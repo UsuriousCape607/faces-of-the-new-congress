@@ -1,6 +1,6 @@
 # Faces of the New Congress — agent notes
 
-Separate project from the county app in the repo root (own package.json, build and tests). Product brief: a face-first
+Standalone repo (moved out of `how-unusual-is-my-county/faces-of-the-new-congress` on 2026-11-28 with its history). Product brief: a face-first
 study page for people entering the 120th Congress after the 2026 midterms (GBUS-4409 AI Prototype 2).
 
 ## Stack
@@ -25,8 +25,9 @@ Source Serif 4 bundled via @fontsource (no external requests). Hash routes: `#co
 - Scope: `first-time` + `returning-after-gap` by default; `chamber-switch` (House → Senate) records are in the file but opt-in
   via the “Include … moving to the Senate” filter.
 - Routes are plain hash names (`#congress`, `#demo-quiz`, …) so they survive in shared links; old `#/demo/quiz` still parses.
-- Hosting: the session cannot create repos. `npm run artifact` makes `dist/artifact.html` for the claude.ai page;
-  `.github/workflows/deploy.yml` is ready for a standalone repo (README → Putting it online).
+- Hosting: GitHub Pages via `.github/workflows/deploy.yml` (tests, build, browser checks, deploy on push to `main`);
+  the owner sets Settings → Pages → Source: GitHub Actions. `npm run artifact` also makes `dist/artifact.html` for the
+  claude.ai copy of the site.
 - Demo portraits are drawn SVGs from `scripts/make-demo-portraits.mjs` (no photos, no generated faces of real people).
 
 ## Checks

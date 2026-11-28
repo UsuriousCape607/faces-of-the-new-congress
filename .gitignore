@@ -1,3 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+.DS_Store
 tsconfig.tsbuildinfo
 data/roster-build/cache/
 data/roster-build/legislators-*.yaml
