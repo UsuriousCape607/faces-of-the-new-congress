@@ -3,6 +3,8 @@
 A face-first study page. It helps students recognize the people joining Congress after the 2026 midterms and recall each
 one's name, chamber and state or district. Built for GBUS-4409 (AI Prototype 2) from the product design brief.
 
+**Live site:** https://usuriouscape607.github.io/faces-of-the-new-congress/ (synthetic demo: add `#demo`)
+
 **Status (2026-11-28):** the 120th Congress deck holds an **unofficial roster built from race calls**. It has 131 newly elected
 people; each card cites the news report of the race call, and prior service is checked against an independent dataset.
 Portraits are freely licensed or public-domain photos from Wikimedia Commons, credited on every card. Every card is
@@ -116,7 +118,7 @@ fragment `dist/artifact.html` and `dist/artifact-files.json`, the list of files 
 
 **GitHub Pages:** `.github/workflows/deploy.yml` runs the unit tests, the roster check, the build and the browser checks
 on every push to `main`, and deploys `dist/` only if all pass. One-time setup: **Settings → Pages → Source: GitHub Actions**
-(Pages on a private repo needs a paid plan). The site will then be at `https://<owner>.github.io/faces-of-the-new-congress/`.
+(Pages on a private repo needs a paid plan). Live at https://usuriouscape607.github.io/faces-of-the-new-congress/.
 
 History: the app was built in the `faces-of-the-new-congress/` folder of the course repo `how-unusual-is-my-county` and
 moved here with its commit history on 2026-11-28.
@@ -144,7 +146,6 @@ moved here with its commit history on 2026-11-28.
 5. **Wikipedia-derived lines** (seat notes, background) are only as good as that page. Spot checks found no errors, but
    they were a sample (see SPOT_CHECKS.md). One random check (TX-22) could not be independently confirmed.
 6. **User testing** has not been run; nothing here is test evidence for the PRD.
-7. **GitHub Pages** needs the one-time Settings → Pages step above before the first deploy succeeds.
 
 Dev-only note: `npm audit` flags the Vitest test runner (the same pinned major version as the parent repo); it is never
 part of the built site.
