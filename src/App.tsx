@@ -177,7 +177,8 @@ function Header({ route, decks, navigate }: { route: Route; decks: Record<DeckKi
           )}
           <p className="scope-line">{scope}</p>
         </div>
-        <nav className="deck-switch" aria-label="Deck">
+        <nav className="deck-switch" aria-label="Deck" style={{ "--i": route.deck === "demo" ? 1 : 0 } as React.CSSProperties}>
+          <span className="seg-thumb" aria-hidden="true" />
           {(["real", "demo"] as DeckKind[]).map((k) => (
             <a key={k} href={toHash({ deck: k, view: "home" })} aria-current={route.deck === k ? "page" : undefined}
               onClick={(e) => { e.preventDefault(); navigate({ deck: k, view: "home" }); }}>

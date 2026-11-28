@@ -149,6 +149,36 @@ try {
   await page.keyboard.press("ArrowLeft");
   await page.waitForFunction(() => document.querySelector(".counter")?.textContent?.includes("Card 1"));
   check("← moves back", true);
+
+  // Direct manipulation: drag the card. Flick left = next, flick right = back, pull right on card 1 = resistance.
+  const drag = async (dx, steps, pauseMs = 0) => {
+    const cardBox = await page.locator(".swipe-card .card-portrait").boundingBox(); // re-measure: the page may have scrolled
+    const cx = cardBox.x + cardBox.width / 2, cy = cardBox.y + cardBox.height / 2;
+    await page.mouse.move(cx, cy);
+    await page.mouse.down();
+    for (let i = 1; i <= steps; i++) { await page.mouse.move(cx + (dx * i) / steps, cy); if (pauseMs) await page.waitForTimeout(pauseMs); }
+  };
+  const cardX = () => page.locator(".swipe-card").evaluate((el) => { const m = el.style.transform.match(/translate3d\((-?[\d.]+)px/); return m ? Number(m[1]) : 0; });
+  await drag(-180, 6);
+  await page.mouse.up();
+  await page.waitForFunction(() => document.querySelector(".counter")?.textContent?.includes("Card 2"));
+  check("flicking the card left shows the next card", true);
+  await page.waitForTimeout(700);
+  await drag(180, 6);
+  await page.mouse.up();
+  await page.waitForFunction(() => document.querySelector(".counter")?.textContent?.includes("Card 1"));
+  check("flicking the card right goes back", true);
+  await page.waitForTimeout(700);
+  await drag(160, 8);
+  const pulled = await cardX();
+  check("at the first card a pull right meets resistance", pulled > 5 && pulled < 110, `${pulled.toFixed(0)} px for a 160 px pull`);
+  await page.mouse.up();
+  await page.waitForTimeout(900);
+  check("…and springs home without changing card", (await cardX()) === 0 && (await page.textContent(".counter")).includes("Card 1"));
+  await drag(-40, 8, 40);
+  await page.mouse.up();
+  await page.waitForTimeout(900);
+  check("a short, slow drag snaps back", (await cardX()) === 0 && (await page.textContent(".counter")).includes("Card 1"));
   await page.click("a.brand-link");
   await page.waitForSelector(".summary");
   check("marked card counted in Review again", (await reviewCount(page)) === 1);

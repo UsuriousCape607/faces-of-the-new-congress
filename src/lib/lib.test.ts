@@ -302,3 +302,50 @@ describe("filters, search, seats and routes", () => {
     expect(parseHash("#/demo/credits")).toEqual({ deck: "demo", view: "credits" });
   });
 });
+
+import { project, rubberband, stepSpring, velocityFrom } from "./spring";
+
+describe("motion math", () => {
+  const settle = (x: number, v: number, target: number, response: number, damping: number, seconds = 2) => {
+    let max = -Infinity;
+    for (let t = 0; t < seconds; t += 1 / 60) { [x, v] = stepSpring(x, v, target, 1 / 60, response, damping); max = Math.max(max, x); }
+    return { x, v, max };
+  };
+
+  it("a critically damped spring settles on target without overshoot", () => {
+    const r = settle(0, 0, 100, 0.35, 1);
+    expect(Math.abs(r.x - 100)).toBeLessThan(0.5);
+    expect(r.max).toBeLessThanOrEqual(100.01);
+  });
+
+  it("an under-damped spring overshoots a little, then settles", () => {
+    const r = settle(0, 0, 100, 0.35, 0.8);
+    expect(r.max).toBeGreaterThan(100.5);
+    expect(Math.abs(r.x - 100)).toBeLessThan(0.5);
+  });
+
+  it("carries the hand-off velocity: a spring released while moving keeps going before turning", () => {
+    let [x] = stepSpring(0, 2000, 0, 1 / 60, 0.35, 1);
+    expect(x).toBeGreaterThan(20); // still travelling the way the finger was moving
+  });
+
+  it("projects momentum like scroll deceleration", () => {
+    expect(project(0)).toBe(0);
+    expect(project(1000)).toBeCloseTo(499, 0); // (1000/1000)·0.998/0.002
+    expect(project(-1000)).toBeCloseTo(-499, 0);
+  });
+
+  it("rubber-bands progressively past a boundary", () => {
+    const a = rubberband(50, 360), b = rubberband(200, 360), c = rubberband(1000, 360);
+    expect(a).toBeLessThan(50);
+    expect(b).toBeLessThan(200);
+    expect((c - b) / 800).toBeLessThan((b - a) / 150); // each extra pixel of pull moves it less
+    expect(rubberband(-50, 360)).toBeCloseTo(-a);
+  });
+
+  it("estimates release velocity from the last ~100 ms only", () => {
+    const samples = [{ x: 0, t: 0 }, { x: 0, t: 400 }, { x: 10, t: 450 }, { x: 30, t: 500 }];
+    expect(velocityFrom(samples)).toBeCloseTo(300, 0); // 30 px over the last 100 ms
+    expect(velocityFrom([{ x: 5, t: 0 }])).toBe(0);
+  });
+});

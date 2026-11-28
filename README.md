@@ -63,9 +63,16 @@ npm run build && npm run test:e2e   # browser checks of the brief's acceptance c
 - **Trust:** every card shows its status. Records that fail a check are held back and listed by ID only. A broken portrait
   shows “Portrait unavailable”, never someone else's photo. People with no reusable portrait are named under *About this
   deck* but get no card.
+- **Feel:** cards follow your finger: drag or flick a study card left for the next face, right to go back. Release
+  speed decides where it lands (momentum projection), the card keeps your finger's speed as it settles (spring with
+  velocity hand-off), it can be caught mid-motion, and the first card resists a pull instead of stopping dead. Buttons and
+  arrow keys use the same path (next arrives from the right). Controls react on press, there's no tap delay on phones,
+  segmented controls slide their selection, and the top bar is a translucent layer the page scrolls under. Wrong/right
+  quiz answers give a light haptic on phones that support it.
 - **Accessibility and devices:** keyboard and touch, focus moved to each new view, screen-reader announcements, alt text
   that names the person only after the answer is shown (never in the quiz), light and dark themes, reduced motion, AA
-  contrast, and no sideways scrolling at 375 px.
+  contrast, and no sideways scrolling at 375 px. Reduced motion swaps slides and springs for short cross-fades; reduced
+  transparency makes the top bar solid; increased contrast firms up every edge.
 
 There is no AI in the product. Cards, questions and scoring follow fixed rules over the roster file.
 

@@ -91,6 +91,10 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
         <h2 id="setup-title" className="section-title view-focus" tabIndex={-1}>Choose cards</h2>
         <fieldset className="segmented">
           <legend className="sr-only">Show</legend>
+          {(() => {
+            const i = (["all", "House", "Senate", "review"] as ViewFilter[]).indexOf(filters.view);
+            return <span className="seg-thumb" aria-hidden="true" style={{ "--i": i, "--c2": i % 2, "--r2": Math.floor(i / 2) } as React.CSSProperties} />;
+          })()}
           {(["all", "House", "Senate", "review"] as ViewFilter[]).map((v) => (
             <label key={v} className={filters.view === v ? "is-on" : ""}>
               <input type="radio" name={filterName} value={v} checked={filters.view === v}
@@ -140,8 +144,12 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
             <span>Quick quiz</span><span className="btn-sub">{quizLen ? plural(quizLen, "question") : "no questions"} · {filters.quizDirection === "name" ? "name → face" : "face → name"}</span>
           </button>
         </div>
+        <div className="study-options">
+        <div className="mini-seg-row">
+        <span className="mini-label" aria-hidden="true">Quiz</span>
         <fieldset className="mini-seg">
-          <legend>Quiz direction</legend>
+          <legend className="sr-only">Quiz direction</legend>
+          <span className="seg-thumb" aria-hidden="true" style={{ "--i": filters.quizDirection === "name" ? 1 : 0 } as React.CSSProperties} />
           {([["face", "Face → name"], ["name", "Name → face"]] as const).map(([v, label]) => (
             <label key={v} className={filters.quizDirection === v ? "is-on" : ""}>
               <input type="radio" name={`${filterName}-dir`} value={v} checked={filters.quizDirection === v}
@@ -150,7 +158,7 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
             </label>
           ))}
         </fieldset>
-        <div className="study-options">
+        </div>
           {knownInActive > 0 && (
             <label className="check">
               <input type="checkbox" checked={filters.skipKnown} onChange={(e) => setFilters({ ...filters, skipKnown: e.target.checked })} />

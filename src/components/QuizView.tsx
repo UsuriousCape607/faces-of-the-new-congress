@@ -31,6 +31,13 @@ interface Props {
   announce: (msg: string) => void;
 }
 
+/** A light tap for a right answer, a double buzz for a miss, on phones that support it; fired with the visual change. */
+function haptic(correct: boolean) {
+  try {
+    if (window.matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(correct ? 12 : [16, 60, 16]);
+  } catch { /* unsupported: the visual and screen-reader feedback still happen */ }
+}
+
 export default function QuizView({ session, people, progress, onChange, onRetry, onReviewMissed, onHome, announce }: Props) {
   const { quiz, index } = session;
   const total = quiz.questions.length;
@@ -48,6 +55,7 @@ export default function QuizView({ session, people, progress, onChange, onRetry,
     const answers = session.answers.slice();
     answers[index] = { chosenId: id, correct };
     if (!correct) progress.addToReview([q.personId]);
+    haptic(correct);
     focusAfter.current = "next";
     onChange({ ...session, answers });
     const facts = `${person.full_name}, ${seatLabel(person)}.`;
@@ -144,9 +152,9 @@ export default function QuizView({ session, people, progress, onChange, onRetry,
         <p className="view-title">Quick quiz <span className="muted">· {nameMode ? "name → face" : "face → name"} · {session.label}</span></p>
         <p className="counter" aria-hidden="true">Question {index + 1} of {total}</p>
       </div>
-      <div className="progress" aria-hidden="true"><span style={{ width: `${((index + (answer ? 1 : 0)) / total) * 100}%` }} /></div>
+      <div className="progress" aria-hidden="true"><span style={{ transform: `scaleX(${(index + (answer ? 1 : 0)) / total})` }} /></div>
 
-      <article className={`card ${nameMode ? "name-mode" : ""}`}>
+      <article key={index} className={`card q-enter ${nameMode ? "name-mode" : ""}`}>
         {nameMode ? (
           <div className="name-prompt">
             <div className="chip-row"><RecordChip person={person} /></div>

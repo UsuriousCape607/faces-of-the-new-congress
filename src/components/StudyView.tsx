@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CardStatus, Person } from "../types";
 import type { Progress } from "../lib/useProgress";
 import { plural } from "../lib/format";
 import { portraitSrc } from "../lib/deck";
+import { useCardSwipe } from "../lib/useCardSwipe";
 import Icon from "./Icon";
 import PersonFacts from "./PersonFacts";
 import Portrait from "./Portrait";
@@ -36,7 +37,10 @@ export default function StudyView({ session, people, progress, onChange, onResta
   const total = cards.length;
   const index = Math.min(session.index, Math.max(0, total - 1));
   const person = cards[index];
-  const cardRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLElement | null>(null);
+  const [cardEl, setCardEl] = useState<HTMLElement | null>(null);
+  const setCard = useCallback((el: HTMLElement | null) => { cardRef.current = el; setCardEl(el); }, []);
+  const enterDir = useRef<0 | 1 | -1>(0);
   const nameRef = useRef<HTMLHeadingElement>(null);
   const focusAfter = useRef<"card" | "name" | null>(null);
 
@@ -48,6 +52,7 @@ export default function StudyView({ session, people, progress, onChange, onResta
     if (next < 0) return;
     if (next >= total) { onChange({ ...session, finished: true }); return; }
     focusAfter.current = "card";
+    enterDir.current = delta > 0 ? 1 : -1;
     onChange({ ...session, index: next, revealed: false });
     announce(`Card ${next + 1} of ${total}. Who is this?`);
   }, [person, index, total, session, onChange, announce]);
@@ -87,10 +92,17 @@ export default function StudyView({ session, people, progress, onChange, onResta
   }, [go, reveal, mark, session.finished]);
 
   useEffect(() => {
-    if (focusAfter.current === "card") cardRef.current?.focus();
-    if (focusAfter.current === "name") nameRef.current?.focus();
+    // Move focus for keyboard and screen-reader users without scrolling the page under the user's finger.
+    if (focusAfter.current === "card") cardRef.current?.focus({ preventScroll: true });
+    if (focusAfter.current === "name") nameRef.current?.focus({ preventScroll: true });
     focusAfter.current = null;
   });
+
+  // Swipe left for the next card, right for the previous one; buttons and arrow keys follow the same path.
+  const { enter } = useCardSwipe(cardEl, { canPrev: index > 0, onCommit: (dir) => go(dir) });
+  useLayoutEffect(() => {
+    if (enterDir.current) { enter(enterDir.current); enterDir.current = 0; }
+  }, [index, enter]);
 
   // Warm the next portrait so the next card appears without a blank frame.
   useEffect(() => {
@@ -131,9 +143,9 @@ export default function StudyView({ session, people, progress, onChange, onResta
         <h2 id="study-title" className="view-title view-focus" tabIndex={-1}>Study cards <span className="muted">· {session.label}</span></h2>
         <p className="counter" aria-hidden="true">Card {index + 1} of {total}</p>
       </div>
-      <div className="progress" aria-hidden="true"><span style={{ width: `${((index + 1) / total) * 100}%` }} /></div>
+      <div className="progress" aria-hidden="true"><span style={{ transform: `scaleX(${(index + 1) / total})` }} /></div>
 
-      <article className="card" ref={cardRef} tabIndex={-1} aria-label={`Card ${index + 1} of ${total}`}>
+      <article className="card swipe-card" ref={setCard} tabIndex={-1} aria-label={`Card ${index + 1} of ${total}`}>
         <div className="card-portrait">
           <div className="chip-row"><RecordChip person={person} /></div>
           <Portrait key={person.id} url={person.portrait_url} position={person.portrait_position}
@@ -174,7 +186,8 @@ export default function StudyView({ session, people, progress, onChange, onResta
         <span className="counter-mid" aria-live="off">{index + 1} / {total}</span>
         <button className="btn" onClick={() => go(1)}>{index === total - 1 ? "Finish" : "Next"} <Icon name="right" /></button>
       </nav>
-      <p className="kbd-hint">Keys: <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Space</kbd> or <kbd>Enter</kbd> show answer · <kbd>K</kbd> I know this · <kbd>R</kbd> Review again</p>
+      <p className="kbd-hint">Keys: <kbd>←</kbd> <kbd>→</kbd> move (or drag the card) · <kbd>Space</kbd> or <kbd>Enter</kbd> show answer · <kbd>K</kbd> I know this · <kbd>R</kbd> Review again</p>
+      <p className="swipe-hint" aria-hidden="true">Swipe the card left for the next face, right to go back.</p>
     </section>
   );
 }

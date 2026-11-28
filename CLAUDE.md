@@ -30,6 +30,12 @@ Source Serif 4 bundled via @fontsource (no external requests). Hash routes: `#co
   claude.ai copy of the site.
 - Demo portraits are drawn SVGs from `scripts/make-demo-portraits.mjs` (no photos, no generated faces of real people).
 
+- Motion (Apple fluid-interface principles): no animation library. `src/lib/spring.ts` (response/damping springs,
+  momentum projection, rubber-band, velocity) and `src/lib/useCardSwipe.ts` (1:1 card drag with direction lock,
+  interruptible, velocity hand-off). Non-gesture transitions use `--ease-spring`. Hover styles live only under
+  `(hover: hover) and (pointer: fine)`. Every motion has a reduced-motion cross-fade equivalent.
+- Fonts: system UI font for interface text; Source Serif 4 (bundled) for the title, names and prompts.
+
 ## Checks
 `npm test` (unit), `npm run validate` (curator report), `npm run build && npm run test:e2e` (browser checks,
 refreshes `docs/screenshots/`).
