@@ -168,6 +168,7 @@ try {
   const qAlt = await page.getAttribute(".card .portrait img", "alt");
   const firstOrder = [];
   let missedName = "";
+  let missedId = "";
   for (let i = 0; i < total; i++) {
     await page.waitForSelector(".choice:not([disabled])");
     const target = await personFor(page);
@@ -177,6 +178,7 @@ try {
     if (i === 0) {
       const wrong = ids.find((id) => id !== target.id);
       missedName = target.full_name;
+      missedId = target.id;
       await page.click(`.choice[data-id="${wrong}"]`);
       await page.waitForSelector(".feedback.bad");
       check("wrong answer shows Not quite + the right name", (await page.textContent(".feedback")).includes("Not quite") && (await page.textContent(".feedback .person-name")).trim() === target.full_name);
@@ -246,9 +248,11 @@ try {
   // 8. Reset progress with confirmation.
   await page.goto(`${BASE}#demo`);
   await page.waitForSelector(".summary");
-  check("review set includes study marks and quiz misses", (await reviewCount(page)) >= 2);
+  // The quiz may miss the same person already marked while studying, so expect the size of the union.
+  const expectedReview = new Set([p1.id, missedId]).size;
+  check("review set includes study marks and quiz misses", (await reviewCount(page)) === expectedReview, `${await reviewCount(page)} vs ${expectedReview}`);
   await page.click("button:has-text('Reset progress…')");
-  check("reset asks for confirmation first", (await page.textContent(".confirm")).includes("can’t be undone") && (await reviewCount(page)) >= 2);
+  check("reset asks for confirmation first", (await page.textContent(".confirm")).includes("can’t be undone") && (await reviewCount(page)) === expectedReview);
   await page.click(".confirm button:has-text('Reset progress')");
   check("reset clears the review set", (await reviewCount(page)) === 0);
   await page.reload();
