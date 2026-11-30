@@ -31,7 +31,13 @@ export const STATE_NAMES: Record<string, string> = {
   VI: "U.S. Virgin Islands", PR: "Puerto Rico",
 };
 
-export const stateName = (code: string): string => STATE_NAMES[code] ?? code;
+/** Invented places declared by a synthetic deck (see validate.ts). Real decks can never add to this. */
+const FICTIONAL: Record<string, string> = {};
+export function registerFictionalStates(map: Record<string, { name: string }>): void {
+  for (const [code, def] of Object.entries(map)) FICTIONAL[code] = def.name;
+}
+
+export const stateName = (code: string): string => STATE_NAMES[code] ?? FICTIONAL[code] ?? code;
 
 export function ordinal(n: number): string {
   const rem100 = n % 100;

@@ -4,8 +4,8 @@
 // A record that fails any check is held back: it never appears in study or quiz, and the page shows only its ID
 // (never an unverified name). Deck-level problems that make the whole file unusable throw DeckError.
 
-import type { Chamber, DeckKind, DeckMeta, District, EntryStatus, HeldBack, LoadedDeck, PendingSeat, Person, RecordStatus, Source, SourceClaim } from "../types";
-import { HOUSE_SEATS, NON_STATE_SEATS, STATE_NAMES, seatLabel } from "./states";
+import type { Chamber, DeckKind, DeckMeta, District, EntryStatus, FictionalState, HeldBack, LoadedDeck, PendingSeat, Person, RecordStatus, Source, SourceClaim } from "../types";
+import { HOUSE_SEATS, NON_STATE_SEATS, STATE_NAMES, registerFictionalStates, seatLabel } from "./states";
 
 export class DeckError extends Error {}
 
@@ -85,6 +85,21 @@ function readMeta(raw: Obj, expected: DeckKind): { meta: DeckMeta; warnings: str
     accept = a as RecordStatus[];
   }
 
+  let fictional: Record<string, FictionalState> | undefined;
+  if (raw.fictional_states !== undefined) {
+    if (expected === "real") throw new DeckError(`Real decks cannot declare "fictional_states".`);
+    if (!isObj(raw.fictional_states)) throw new DeckError(`"fictional_states" must be an object of code → { name, house_seats }.`);
+    fictional = {};
+    for (const [code, def] of Object.entries(raw.fictional_states)) {
+      if (!/^[A-Z]{3,4}$/.test(code) || STATE_NAMES[code]) throw new DeckError(`Fictional state code "${code}" must be 3–4 capital letters and not a real code.`);
+      if (!isObj(def) || !isStr(def.name) || typeof def.house_seats !== "number" || !Number.isInteger(def.house_seats) || def.house_seats < 1 || def.house_seats > 60) {
+        throw new DeckError(`Fictional state "${code}" needs a "name" and whole-number "house_seats" (1–60).`);
+      }
+      fictional[code] = { name: def.name.trim(), house_seats: def.house_seats };
+    }
+    registerFictionalStates(fictional);
+  }
+
   const pending: PendingSeat[] = [];
   if (raw.pending_seats !== undefined) {
     if (!Array.isArray(raw.pending_seats)) throw new DeckError(`"pending_seats" must be a list.`);
@@ -111,11 +126,33 @@ function readMeta(raw: Obj, expected: DeckKind): { meta: DeckMeta; warnings: str
       verified_through: (vt as string | null | undefined) ?? null,
       basis_note: isStr(raw.basis_note) ? raw.basis_note.trim() : undefined,
       pending_seats: pending,
+      fictional_states: fictional,
     },
   };
 }
 
-function checkSeat(chamber: Chamber, state: string, district: unknown, reasons: string[]): District {
+function checkSeat(chamber: Chamber, state: string, district: unknown, reasons: string[], fictional?: Record<string, FictionalState>): District {
+  const invented = fictional?.[state];
+  if (invented) {
+    if (chamber === "Senate") {
+      if (district !== null && district !== undefined) reasons.push("Senate records must have district null");
+      return null;
+    }
+    if (invented.house_seats === 1) {
+      if (district !== "AL") reasons.push(`${state} has one House seat: district must be "AL"`);
+      return "AL";
+    }
+    if (typeof district !== "number" || !Number.isInteger(district) || district < 1 || district > invented.house_seats) {
+      reasons.push(`House district must be a whole number from 1 to ${invented.house_seats} for ${state} (got ${JSON.stringify(district)})`);
+      return null;
+    }
+    return district;
+  }
+  if (!state) {
+    reasons.push("missing state");
+    if (chamber === "House" && (district === null || district === undefined || district === "")) reasons.push("missing district");
+    return null;
+  }
   if (!STATE_NAMES[state]) {
     reasons.push(`unknown state code "${state}"`);
     return null;
@@ -193,7 +230,7 @@ function readRecord(r: unknown, index: number, meta: DeckMeta, today: string): C
   let district: District = null;
   const state = typeof r.state === "string" ? r.state.trim().toUpperCase() : "";
   if (chamber !== "House" && chamber !== "Senate") reasons.push(`unsupported chamber ${JSON.stringify(chamber)} (use "House" or "Senate")`);
-  else district = checkSeat(chamber, state, r.district, reasons);
+  else district = checkSeat(chamber, state, r.district, reasons, meta.fictional_states);
 
   const entry = r.entry_status as EntryStatus;
   if (!ENTRY_STATUSES.includes(entry)) reasons.push(`unknown entry_status ${JSON.stringify(r.entry_status)}`);

@@ -36,6 +36,11 @@ Source Serif 4 bundled via @fontsource (no external requests). Hash routes: `#co
   `(hover: hover) and (pointer: fine)`. Every motion has a reduced-motion cross-fade equivalent.
 - Fonts: system UI font for interface text; Source Serif 4 (bundled) for the title, names and prompts.
 
+- Test fixture (Prototype 2 test plan): `public/data/fixture-roster.json` (SYN-01..03, fictional places via
+  `fictional_states`, which only synthetic decks may declare) at `#fixture`, not in the deck switch; Case D records in
+  `tests/fixtures/fixture-edge-cases.json`. `npm run test:fixture` writes `docs/testing/FIXTURE_RESULTS.md` from what the
+  page actually shows. User-test logs in `docs/testing/` are filled only with real sessions; never pre-fill results.
+
 ## Checks
 `npm test` (unit), `npm run validate` (curator report), `npm run build && npm run test:e2e` (browser checks,
-refreshes `docs/screenshots/`).
+refreshes `docs/screenshots/`), `npm run test:fixture` (fixture Cases A–D).

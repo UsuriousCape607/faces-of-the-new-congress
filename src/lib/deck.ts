@@ -1,11 +1,12 @@
-import type { DeckKind, LoadedDeck } from "../types";
+import type { DeckKey, LoadedDeck } from "../types";
 import { DeckError, validateDeck } from "./validate";
 
-export const DECK_FILES: Record<DeckKind, string> = { real: "data/roster.json", demo: "data/demo-roster.json" };
+export const DECK_FILES: Record<DeckKey, string> = { real: "data/roster.json", demo: "data/demo-roster.json", fixture: "data/fixture-roster.json" };
 
 /** Fetch a bundled roster file (same origin, no third-party requests) and validate it. */
-export async function loadDeck(kind: DeckKind): Promise<LoadedDeck> {
-  const file = DECK_FILES[kind];
+export async function loadDeck(key: DeckKey): Promise<LoadedDeck> {
+  const kind = key === "real" ? "real" : "demo"; // the test fixture is synthetic, so it gets the demo rules
+  const file = DECK_FILES[key];
   let res: Response;
   try {
     res = await fetch(`${import.meta.env.BASE_URL}${file}`, { cache: "no-cache" });

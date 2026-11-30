@@ -1,7 +1,7 @@
-import type { DeckKind } from "../types";
+import type { DeckKey } from "../types";
 
 export type View = "home" | "study" | "quiz" | "browse" | "credits";
-export interface Route { deck: DeckKind; view: View }
+export interface Route { deck: DeckKey; view: View }
 const VIEWS: View[] = ["study", "quiz", "browse", "credits"];
 
 /**
@@ -10,9 +10,9 @@ const VIEWS: View[] = ["study", "quiz", "browse", "credits"];
  */
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split(/[/-]/).filter(Boolean);
-  const deck: DeckKind = parts[0] === "demo" ? "demo" : "real";
-  const v = parts[0] === "demo" || parts[0] === "congress" ? parts[1] : parts[0];
+  const deck: DeckKey = parts[0] === "demo" ? "demo" : parts[0] === "fixture" ? "fixture" : "real";
+  const v = parts[0] === "demo" || parts[0] === "congress" || parts[0] === "fixture" ? parts[1] : parts[0];
   return { deck, view: VIEWS.includes(v as View) ? (v as View) : "home" };
 }
 
-export const toHash = (r: Route) => `#${r.deck === "demo" ? "demo" : "congress"}${r.view === "home" ? "" : `-${r.view}`}`;
+export const toHash = (r: Route) => `#${r.deck === "real" ? "congress" : r.deck}${r.view === "home" ? "" : `-${r.view}`}`;

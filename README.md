@@ -37,6 +37,7 @@ Checks:
 npm test             # unit tests: validation rules, quiz answer key, progress storage, filters, routes, the shipped rosters
 npm run validate     # curator report on both roster files
 npm run build && npm run test:e2e   # browser checks of the brief's acceptance criteria; refreshes docs/screenshots
+npm run build && npm run test:fixture   # test fixture Cases A–D → docs/testing/FIXTURE_RESULTS.md
 ```
 
 `test:e2e` needs Playwright with Chromium (`npm i --no-save playwright && npx playwright install chromium`).
@@ -75,6 +76,14 @@ npm run build && npm run test:e2e   # browser checks of the brief's acceptance c
   transparency makes the top bar solid; increased contrast firms up every edge.
 
 There is no AI in the product. Cards, questions and scoring follow fixed rules over the roster file.
+
+## Testing (Prototype 2)
+
+- [docs/testing/PRD_CHECKLIST.md](docs/testing/PRD_CHECKLIST.md): each PRD rubric item, the evidence that exists, and what's still missing.
+- [docs/testing/FIXTURE_RESULTS.md](docs/testing/FIXTURE_RESULTS.md): the test fixture's Cases A–D run against the site (`npm run test:fixture`), with
+  what actually happened. These are system checks, not user tests. The fixture's three synthetic records live at `#fixture`.
+- [docs/testing/INTERVIEW_GUIDE.md](docs/testing/INTERVIEW_GUIDE.md) and [docs/testing/USER_TEST_PROTOCOL.md](docs/testing/USER_TEST_PROTOCOL.md): the interview and
+  the two-person user test, with a blank results log and improvement template. Fill these in only with what happens.
 
 ## How the roster was built
 

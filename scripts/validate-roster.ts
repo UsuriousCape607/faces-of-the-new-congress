@@ -7,13 +7,19 @@ import { DeckError, todayIso, validateDeck } from "../src/lib/validate";
 import { seatLabel } from "../src/lib/states";
 
 const ROOT = resolve(import.meta.dirname ?? new URL(".", import.meta.url).pathname, "..");
-const FILES: [string, DeckKind][] = [["public/data/roster.json", "real"], ["public/data/demo-roster.json", "demo"]];
+// Default: the three files the site serves. `--file <path> [--kind real|demo]` checks one file instead
+// (the authoring path for new or broken records, e.g. tests/fixtures/fixture-edge-cases.json).
+const arg = (name: string) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : undefined; };
+const one = arg("--file");
+const FILES: [string, DeckKind][] = one
+  ? [[one, (arg("--kind") as DeckKind) ?? "demo"]]
+  : [["public/data/roster.json", "real"], ["public/data/demo-roster.json", "demo"], ["public/data/fixture-roster.json", "demo"]];
 const strict = process.argv.includes("--strict");
 const today = todayIso();
 let failed = false;
 
 for (const [file, kind] of FILES) {
-  console.log(`\n${file}  (${kind === "real" ? "real study deck" : "synthetic demo deck"})`);
+  console.log(`\n${file}  (${kind === "real" ? "real study deck" : "synthetic deck"})`);
   let raw: unknown;
   try {
     raw = JSON.parse(readFileSync(resolve(ROOT, file), "utf8"));

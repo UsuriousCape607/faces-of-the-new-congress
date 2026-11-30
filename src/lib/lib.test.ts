@@ -349,3 +349,30 @@ describe("motion math", () => {
     expect(velocityFrom([{ x: 5, t: 0 }])).toBe(0);
   });
 });
+
+describe("Prototype 2 test fixture", () => {
+  it("loads SYN-01..03 with their fictional places, and keeps real decks free of invented places", () => {
+    const fx = validateDeck(JSON.parse(readFileSync("public/data/fixture-roster.json", "utf8")), "demo", TODAY);
+    expect(fx.people.map((p) => [p.id, p.full_name, p.chamber])).toEqual([
+      ["syn-01", "Avery Example", "House"], ["syn-02", "Jordan Sample", "House"], ["syn-03", "Casey Placeholder", "Senate"],
+    ]);
+    expect(fx.heldBack).toEqual([]);
+    expect(seatLabel(fx.people[0])).toBe("U.S. House · Example State's 1st District");
+    expect(seatLabel(fx.people[2])).toBe("U.S. Senate · Placeholder State");
+    expect(() => validateDeck({ ...meta("real"), fictional_states: { EXS: { name: "Example State", house_seats: 1 } }, records: [] }, "real", TODAY)).toThrow(DeckError);
+    expect(() => validateDeck({ ...meta("demo"), fictional_states: { OH: { name: "Not Ohio", house_seats: 1 } }, records: [] }, "demo", TODAY)).toThrow(DeckError);
+  });
+
+  it("flags every Case D record and invents nothing", () => {
+    const d = validateDeck(JSON.parse(readFileSync("tests/fixtures/fixture-edge-cases.json", "utf8")), "demo", TODAY);
+    expect(d.people.map((p) => p.id)).toEqual(["syn-01", "syn-03"]);
+    const why = Object.fromEntries(d.heldBack.map((h) => [h.id, h.reasons.join(" | ")]));
+    expect(why["syn-04"]).toMatch(/no portrait/);
+    expect(why["syn-02"]).toMatch(/duplicate full_name/);
+    expect(why["syn-05"]).toMatch(/duplicate full_name/);
+    expect(why["syn-06"]).toMatch(/unsupported chamber "Council"/);
+    expect(why["syn-07"]).toMatch(/missing state \| missing district/);
+    expect(why["syn-08"]).toMatch(/unknown record_status "unverified"/);
+    expect(d.heldBack.filter((h) => h.person).map((h) => h.id)).toEqual(["syn-04"]); // only the portrait-only record is named
+  });
+});

@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "kind": "demo",
+ "election": "Synthetic test fixture",
+ "congress": 120,
+ "convenes": "2027-01-03",
+ "include_entry_statuses": [
+  "first-time",
+  "returning-after-gap"
+ ],
+ "verified_through": null,
+ "fictional_states": {
+  "EXS": {
+   "name": "Example State",
+   "house_seats": 2
+  },
+  "SAS": {
+   "name": "Sample State",
+   "house_seats": 2
+  },
+  "PLS": {
+   "name": "Placeholder State",
+   "house_seats": 1
+  }
+ },
+ "deck_id": "prototype-2-fixture",
+ "title": "Prototype 2 test fixture",
+ "scope": "The three synthetic records SYN-01 to SYN-03 from the Prototype 2 test fixture, for checking card mapping, quiz scoring and review/retry. Fictional people, places and parties.",
+ "scope_note": "Adapted for the app’s format: district \"01\"/\"02\" stored as 1/2; SYN-03 is a Senate seat, so its fixture district \"At-large\" is stored as none (senators represent the whole state); entry status, which the fixture does not give, is set to first-time.",
+ "records": [
+  {
+   "id": "syn-01",
+   "full_name": "Avery Example",
+   "chamber": "House",
+   "state": "EXS",
+   "district": 1,
+   "party": "Fictional Party A",
+   "entry_status": "first-time",
+   "portrait_url": "portraits/fixture/synthetic-avatar-01.svg",
+   "portrait_credit": "Neutral avatar block drawn for the Prototype 2 test fixture",
+   "portrait_use_rights": "Original synthetic shape, depicts no one; free to use in this project",
+   "sources": [
+    {
+     "title": "Prototype 2 test fixture (synthetic record; no real-world source)",
+     "url": null,
+     "supports": [
+      "election",
+      "office",
+      "entry_status",
+      "party",
+      "portrait"
+     ],
+     "checked": null
+    }
+   ],
+   "record_status": "synthetic-demo"
+  },
+  {
+   "id": "syn-02",
+   "full_name": "Jordan Sample",
+   "chamber": "House",
+   "state": "SAS",
+   "district": 2,
+   "party": "Fictional Party B",
+   "entry_status": "first-time",
+   "portrait_url": "portraits/fixture/synthetic-avatar-02.svg",
+   "portrait_credit": "Neutral avatar block drawn for the Prototype 2 test fixture",
+   "portrait_use_rights": "Original synthetic shape, depicts no one; free to use in this project",
+   "sources": [
+    {
+     "title": "Prototype 2 test fixture (synthetic record; no real-world source)",
+     "url": null,
+     "supports": [
+      "election",
+      "office",
+      "entry_status",
+      "party",
+      "portrait"
+     ],
+     "checked": null
+    }
+   ],
+   "record_status": "synthetic-demo"
+  },
+  {
+   "id": "syn-03",
+   "full_name": "Casey Placeholder",
+   "chamber": "Senate",
+   "state": "PLS",
+   "district": null,
+   "party": "Fictional Party A",
+   "entry_status": "first-time",
+   "portrait_url": "portraits/fixture/synthetic-avatar-03.svg",
+   "portrait_credit": "Neutral avatar block drawn for the Prototype 2 test fixture",
+   "portrait_use_rights": "Original synthetic shape, depicts no one; free to use in this project",
+   "sources": [
+    {
+     "title": "Prototype 2 test fixture (synthetic record; no real-world source)",
+     "url": null,
+     "supports": [
+      "election",
+      "office",
+      "entry_status",
+      "party",
+      "portrait"
+     ],
+     "checked": null
+    }
+   ],
+   "record_status": "synthetic-demo"
+  }
+ ]
+}

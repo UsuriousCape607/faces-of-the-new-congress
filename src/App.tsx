@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { DeckKind, LoadedDeck, Person } from "./types";
+import type { DeckKey, LoadedDeck, Person } from "./types";
 import { loadDeck } from "./lib/deck";
 import { applyFilters, filterLabel, inScope, NO_FILTERS, type Filters } from "./lib/filters";
 import { formatDate } from "./lib/format";
@@ -18,14 +18,14 @@ type DeckState = { state: "loading" } | { state: "error"; message: string } | { 
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
-  const [decks, setDecks] = useState<Record<DeckKind, DeckState>>({ real: { state: "loading" }, demo: { state: "loading" } });
-  const [filters, setFilters] = useState<Record<DeckKind, Filters>>({ real: NO_FILTERS, demo: NO_FILTERS });
-  const [study, setStudy] = useState<(StudySession & { deck: DeckKind }) | null>(null);
-  const [quiz, setQuiz] = useState<(QuizSession & { deck: DeckKind }) | null>(null);
+  const [decks, setDecks] = useState<Record<DeckKey, DeckState>>({ real: { state: "loading" }, demo: { state: "loading" }, fixture: { state: "loading" } });
+  const [filters, setFilters] = useState<Record<DeckKey, Filters>>({ real: NO_FILTERS, demo: NO_FILTERS, fixture: NO_FILTERS });
+  const [study, setStudy] = useState<(StudySession & { deck: DeckKey }) | null>(null);
+  const [quiz, setQuiz] = useState<(QuizSession & { deck: DeckKey }) | null>(null);
   const [live, setLive] = useState("");
 
   useEffect(() => {
-    (["real", "demo"] as DeckKind[]).forEach((kind) => {
+    (["real", "demo", "fixture"] as DeckKey[]).forEach((kind) => {
       loadDeck(kind).then(
         (deck) => setDecks((d) => ({ ...d, [kind]: { state: "ready", deck } })),
         (err: unknown) => setDecks((d) => ({ ...d, [kind]: { state: "error", message: err instanceof Error ? err.message : String(err) } })),
@@ -38,7 +38,8 @@ export default function App() {
 
   const realDeck = decks.real.state === "ready" ? decks.real.deck : undefined;
   const demoDeck = decks.demo.state === "ready" ? decks.demo.deck : undefined;
-  const progress = { real: useProgress(realDeck), demo: useProgress(demoDeck) };
+  const fixtureDeck = decks.fixture.state === "ready" ? decks.fixture.deck : undefined;
+  const progress = { real: useProgress(realDeck), demo: useProgress(demoDeck), fixture: useProgress(fixtureDeck) };
 
   const kind = route.deck;
   const current = decks[kind];
@@ -103,6 +104,11 @@ export default function App() {
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
       <Header route={route} decks={decks} navigate={navigate} />
       {kind === "demo" && <DemoBanner compact={route.view !== "home"} />}
+      {kind === "fixture" && (
+        <div className="demo-banner compact" role="note">
+          <div className="wrap"><strong>Test fixture:</strong> three invented records from the Prototype 2 test plan, for checking the interface. Not real people.</div>
+        </div>
+      )}
       <main id="main" className="wrap" tabIndex={-1}>
         {current.state === "loading" && <p className="panel muted" role="status">Loading the roster…</p>}
         {current.state === "error" && (
@@ -153,11 +159,12 @@ export default function App() {
   );
 }
 
-function Header({ route, decks, navigate }: { route: Route; decks: Record<DeckKind, DeckState>; navigate: (r: Route) => void }) {
+function Header({ route, decks, navigate }: { route: Route; decks: Record<DeckKey, DeckState>; navigate: (r: Route) => void }) {
   const real = decks.real.state === "ready" ? decks.real.deck : undefined;
   const onHome = route.view === "home";
   let scope: string;
   if (route.deck === "demo") scope = "Synthetic demo · invented people for practice · not real members of Congress";
+  else if (route.deck === "fixture") scope = "Test fixture · synthetic records from the Prototype 2 test plan · not real people";
   else if (!real) scope = "2026 midterms · 120th Congress";
   else if (real.people.length === 0) scope = "2026 midterms · 120th Congress · awaiting verified roster";
   else if (real.people.some((p) => p.record_status === "called")) scope = `2026 midterms · 120th Congress · unofficial roster from race calls · checked ${real.meta.verified_through ? formatDate(real.meta.verified_through, "long") : "(date not recorded)"}`;
@@ -178,8 +185,8 @@ function Header({ route, decks, navigate }: { route: Route; decks: Record<DeckKi
           <p className="scope-line">{scope}</p>
         </div>
         <nav className="deck-switch" aria-label="Deck" style={{ "--i": route.deck === "demo" ? 1 : 0 } as React.CSSProperties}>
-          <span className="seg-thumb" aria-hidden="true" />
-          {(["real", "demo"] as DeckKind[]).map((k) => (
+          {route.deck !== "fixture" && <span className="seg-thumb" aria-hidden="true" />}
+          {(["real", "demo"] as DeckKey[]).map((k) => (
             <a key={k} href={toHash({ deck: k, view: "home" })} aria-current={route.deck === k ? "page" : undefined}
               onClick={(e) => { e.preventDefault(); navigate({ deck: k, view: "home" }); }}>
               {k === "real" ? "120th Congress deck" : "Synthetic demo"}

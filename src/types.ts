@@ -53,6 +53,9 @@ export interface Person {
 
 export type DeckKind = "real" | "demo";
 
+/** Which deck the page shows. "fixture" is the Prototype 2 test plan's synthetic records, validated like the demo. */
+export type DeckKey = "real" | "demo" | "fixture";
+
 /** Deck-level metadata from the top of a roster file. */
 export interface DeckMeta {
   schema_version: number;
@@ -72,7 +75,11 @@ export interface DeckMeta {
   basis_note?: string;
   /** Seats with no winner to show yet (runoffs, appointments). */
   pending_seats: PendingSeat[];
+  /** Synthetic decks only: invented places (3–4 letter codes, never real USPS codes), e.g. { "EXS": { name: "Example State", house_seats: 2 } }. */
+  fictional_states?: Record<string, FictionalState>;
 }
+
+export interface FictionalState { name: string; house_seats: number }
 
 export interface PendingSeat { label: string; note: string }
 
