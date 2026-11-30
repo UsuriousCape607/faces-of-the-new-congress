@@ -1,35 +1,64 @@
 # Interview and review notes (2026-11-30)
 
-Recorded as reported by the builder (Alex) after the sessions. No names or employers. Anything not reported is left
-blank rather than estimated. Confirm consent before quoting anyone in the PRD.
+Recorded as relayed by the project owner (Alex). No names or employers. Anything not supplied is left blank rather than
+estimated. **Confirm permission before quoting anyone verbatim** in the PRD or other shared material.
 
-## I1 — interview: Hill staff member who follows the new members
+## I1 — interview: a person who works on the Hill
 
-Quote (as reported):
+Quote (as relayed):
 
 > "Right so, again. I need a product where I can pull something on my phone, sort of like quizlet but snappy and quick
 > flashcards where I'm in transit and I can review congressmember's names, not too complicated, match to faces. Again I
 > need to know about the new people coming to the hill and watching them. I could do Quizlet, I suppose, but there would
 > be something nice that's much more tailored to exactly my problem, which is remembering all these new Congressmen"
 
-What this gives the PRD (said, not assumed):
+What this supports (said, not assumed):
 - **Context of use:** on a phone, in transit, in short sessions.
 - **Job:** remember the new members by matching names to faces, and keep track of them ("watching them").
 - **Constraints:** quick, "snappy", "not too complicated".
 - **Existing alternative:** Quizlet (he could use it); the gap is a tool "much more tailored to exactly my problem".
 - **Scope:** "the new people coming to the hill".
 
-## Reviews: two reviewers ran through the prototype
+## Reviews of the prototype
 
-| Reviewer | Who | What was reported |
-| --- | --- | --- |
-| R1 | The Hill staff member (I1) | Clarity "basically instant"; got the hang of it within 1–2 minutes. Wanted to isolate **only the new House members, not senators**. |
-| R2 | Suburban tester | Clarity "basically instant"; got the hang of it within 1–2 minutes. Wanted **district lookup** (said in the session; not in her written review). |
-| Both (as reported) | — | Also mentioned **broader coverage** of members of Congress ("broader congressmen"), beyond the new ones. |
+Source: the owner's written review notes, plus what the owner said in chat. The written notes don't give tasks, session
+length, task outcomes, times or quiz scores, so none are recorded here.
 
-Not reported (add if you have them): per-task times and pass/fail, quiz scores, a 1–5 clarity number, device used.
+### R1 — general-public reviewer (suburban)
 
-## Open question for the write-up
-R1's "only the new House members": the home page already has a **House** filter, and the quiz follows it. Find out
-whether he didn't notice it, or wants it to stay selected every time he opens the site in transit. Each points to a
-different fix, so ask before building one.
+Written feedback (as provided):
+
+> "I liked your website very much . It would be a good way for media and staffers to get to know the incoming
+> congressional representatives. I think that it would be also a good idea to put existing representatives in the
+> system as well because may people may know who is currently a representative."
+
+Also reported by the owner in chat (not in her written review): she wanted **district lookup**.
+
+Supports: she liked the site; she names media and staffers as likely users; she suggests adding **current
+representatives**. That is a request for broader coverage, not evidence that current and incoming members belong in one
+deck; a separate current-members deck would be the way to do it.
+
+### R2 — prospective Hill staffer (expects to work in the House this spring)
+
+Written feedback (as provided):
+
+> "This is actually gonna really help for when I'm on the hill and taking notes during hearings, it's important to just
+> know these guys from heart, and all the new faces are gonna make it all the much harder. I think it would be helpful to
+> have an option to separate the senators from the reps so you can just quiz on the reps, that's just my thoughts since
+> most of the senators that are new, they're high profile and easy to remember but there's dozens of new reps, and I'm
+> working in the house so :P"
+
+Supports: face–name recall helps with **note-taking during hearings**; asks for a way to **quiz only House members**,
+because new senators are high-profile and there are "dozens of new reps".
+
+Whether R2 is the same person as I1 isn't stated, so they're kept apart.
+
+### Both reviewers (as reported by the owner in chat)
+Clarity "basically instant"; both got the hang of it within 1–2 minutes.
+
+## What the current build already does about these
+- **House-only quiz (R2):** on the home page, choose **House** under “Choose cards”, then **Quick quiz**. The quiz uses
+  only House members (112 new representatives). Whether that option was clear to R2 wasn't recorded. A good retest task:
+  "Quiz yourself on only the new House members" — note whether they find it without help.
+- **District lookup (R1):** added after testing; see [IMPROVEMENT.md](IMPROVEMENT.md).
+- **Current representatives (R1):** not included; the deck covers only people new to Congress. Possible next step.
