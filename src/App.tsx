@@ -144,7 +144,7 @@ export default function App() {
         )}
       </main>
       <footer className="site-footer wrap">
-        <p>Faces of the New Congress is a study aid for a course. It is not affiliated with the U.S. House or Senate and takes no political positions.</p>
+        <p>Faces of the New Congress is a prototype study aid for people who meet members of Congress. It is not affiliated with the U.S. House or Senate and takes no political positions.</p>
         <p>No accounts, tracking or AI features. Study progress is stored only in this browser.</p>
         {deck && deck.people.length > 0 && (
           <p>

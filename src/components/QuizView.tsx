@@ -107,7 +107,7 @@ export default function QuizView({ session, people, progress, onChange, onRetry,
         <p className="eyebrow">Quick quiz · {session.label}</p>
         <h2 id="quiz-results" className="view-focus" tabIndex={-1}>{score.correct} of {score.answered} correct</h2>
         {score.skipped > 0 && <p className="muted">{plural(score.skipped, "question")} skipped because the portrait was unavailable (not scored).</p>}
-        <p className="muted small">A short practice round is a check-in for you, not a prediction of how an exam will go.</p>
+        <p className="muted small">A short practice round is a quick check, not proof you'll recognize everyone in person.</p>
         {missed.length > 0 ? (
           <>
             <h3>Missed this round</h3>

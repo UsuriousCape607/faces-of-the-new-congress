@@ -23,10 +23,10 @@ Each record has an `entry_status`:
 | --- | --- | --- |
 | `first-time` | Has never served in either chamber of Congress | Yes |
 | `returning-after-gap` | Served in an earlier Congress, but not in the 119th | Yes |
-| `chamber-switch` | Served in the 119th in the other chamber (e.g. a House member elected to the Senate) | No; add it to `include_entry_statuses` if the course wants these people |
+| `chamber-switch` | Served in the 119th in the other chamber (e.g. a House member elected to the Senate) | In the file, but off by default; users switch them on under “More filters” |
 
 Some edge cases need a decision recorded in `scope_note`. Example: someone sworn in during the 119th Congress after a
-2026 special election is continuing, not entering. If the class wants a narrower set, such as one state, one chamber or
+2026 special election is continuing, not entering. If a user only needs a narrower set, such as one state, one chamber or
 chosen races, include only those records and say so in `scope_note`. The page shows the scope and the note.
 
 ## 2. Sources and verification
@@ -51,7 +51,7 @@ roster” notice. To go official-only, set `accept_record_statuses` to `["verifi
 | `party` | only if you fill in `party` | The official ballot or certification, or the official member profile. |
 | `portrait` | always | The page the portrait file came from (see section 3). |
 | `seat_note` | only if you fill in `seat_note` (e.g. “Defeated Dan Sullivan (R)”, max 160 characters) | The race-call report or a results page. |
-| `context_fact` | only if you fill in `context_fact` (one short background line, max 160 characters) | A source you would cite in class. Leave it out if the source is weak. |
+| `context_fact` | only if you fill in `context_fact` (one short background line, max 160 characters) | A source you'd stand behind before a meeting. Leave it out if the source is weak. |
 
 Today's official House and Senate member lists describe the **119th** Congress. Don't use them as the incoming
 roster. Once the 120th Congress is sworn in (January 3, 2027), switch names, offices and portraits to official member

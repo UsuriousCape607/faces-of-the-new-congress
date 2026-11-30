@@ -1,7 +1,9 @@
 # Faces of the New Congress
 
-A face-first study page. It helps students recognize the people joining Congress after the 2026 midterms and recall each
-one's name, chamber and state or district. Built for GBUS-4409 (AI Prototype 2) from the product design brief.
+A face-first study page for people who meet members of Congress for work. It helps them recognize the people joining
+Congress after the 2026 midterm elections and recall each one's name, chamber, state or district, party and background.
+Built for GBUS-4409 (AI Prototype 2). The problem came from a contact of the course instructor who meets with members of
+Congress for business and faces a large class of new members after the midterms.
 
 **Live site:** https://usuriouscape607.github.io/faces-of-the-new-congress/ (synthetic demo: add `#demo`)
 
