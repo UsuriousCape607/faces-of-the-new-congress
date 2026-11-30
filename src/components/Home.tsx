@@ -1,10 +1,10 @@
 import { useId, useMemo, useRef, useState } from "react";
 import type { LoadedDeck, Person } from "../types";
 import type { Progress } from "../lib/useProgress";
-import { applyFilters, inScope, searchByName, type Filters, type ViewFilter } from "../lib/filters";
+import { applyFilters, inScope, parsePlace, searchPeople, type Filters, type ViewFilter } from "../lib/filters";
 import { QUIZ_LENGTH } from "../lib/quiz";
 import { plural } from "../lib/format";
-import { seatLabel, stateName } from "../lib/states";
+import { ordinal, seatLabel, stateName } from "../lib/states";
 import AboutDeck from "./AboutDeck";
 import Portrait from "./Portrait";
 
@@ -190,26 +190,41 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
 
 function NameSearch({ people, onOpen }: { people: Person[]; onOpen: (id: string) => void }) {
   const [q, setQ] = useState("");
-  const results = searchByName(people, q);
+  const query = q.trim();
+  const results = searchPeople(people, query);
+  const place = parsePlace(query);
   const inputId = useId();
+  const example = useMemo(() => {
+    const last = [...people].sort((a, b) => a.full_name.localeCompare(b.full_name))[0]?.full_name.split(" ").slice(-1)[0];
+    const seat = people.find((p) => p.chamber === "House" && typeof p.district === "number");
+    return [last, seat ? stateName(seat.state) : "", seat ? `${seat.state}-${seat.district}` : ""].filter(Boolean).join(", ");
+  }, [people]);
+  const placeLabel = !place ? "" : place.chamber === "Senate" ? `the Senate from ${stateName(place.state)}`
+    : place.district === "AL" ? `${stateName(place.state)} (at-large)`
+    : place.district ? `${stateName(place.state)}'s ${ordinal(place.district)} District` : stateName(place.state);
   return (
     <section className="search" aria-labelledby="search-title">
-      <h2 id="search-title" className="section-title">Look up a name</h2>
-      <p className="muted small">For reference. Recall practice works better from the face first.</p>
-      <label htmlFor={inputId} className="sr-only">Name</label>
-      <input id={inputId} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={people.length ? `e.g. ${[...people].sort((a, b) => a.full_name.localeCompare(b.full_name))[0].full_name.split(" ").slice(-1)[0]}` : ""} autoComplete="off" spellCheck={false} />
-      {q.trim() && (
+      <h2 id="search-title" className="section-title">Look up a name, state or district</h2>
+      <p className="muted small">Try a name, a state, or a district such as AZ-6. Recall practice still works best from the face first.</p>
+      <label htmlFor={inputId} className="sr-only">Name, state or district</label>
+      <input id={inputId} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={example ? `e.g. ${example}` : ""} autoComplete="off" spellCheck={false} />
+      {query && (
         results.length ? (
-          <ul className="person-list search-results" aria-label="Matching names">
-            {results.map((p) => (
-              <li key={p.id}>
-                <Portrait url={p.portrait_url} position={p.portrait_position} alt={`Portrait of ${p.full_name}`} size="thumb" />
-                <div className="pl-text"><strong>{p.full_name}</strong><br /><span className="muted small">{seatLabel(p)}</span></div>
-                <button className="btn btn-small" onClick={() => onOpen(p.id)}>Open card</button>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="small" role="status">No one in this deck matches “{q.trim()}”.</p>
+          <>
+            {place && <p className="small muted search-count" role="status">{plural(results.filter((p) => p.state === place.state).length, "new member")} for {placeLabel}</p>}
+            <ul className="person-list search-results" aria-label="Matching people">
+              {results.map((p) => (
+                <li key={p.id}>
+                  <Portrait url={p.portrait_url} position={p.portrait_position} alt={`Portrait of ${p.full_name}`} size="thumb" />
+                  <div className="pl-text"><strong>{p.full_name}</strong><br /><span className="muted small">{seatLabel(p)}</span></div>
+                  <button className="btn btn-small" onClick={() => onOpen(p.id)}>Open card</button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : place ? (
+          <p className="small" role="status">No one new is joining Congress for {placeLabel}. This deck only has people new to Congress; the member there is continuing or the seat is still open.</p>
+        ) : <p className="small" role="status">No one in this deck matches “{query}”.</p>
       )}
     </section>
   );

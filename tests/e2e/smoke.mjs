@@ -67,6 +67,15 @@ try {
   const about = await page.textContent(".about");
   check("open seats are listed", roster.pending_seats.every((s) => about.includes(s.label)));
   check("people without a usable portrait are named (they passed every other check)", roster.records.filter((r) => !r.portrait_url).every((r) => about.includes(r.full_name)));
+  const az6 = roster.records.find((r) => r.state === "AZ" && r.district === 6 && r.portrait_url);
+  await page.fill("input[type=search]", "AZ-6");
+  await page.waitForSelector(".search-results li");
+  check("district lookup: AZ-6 finds that seat's new member first", (await page.locator(".search-results li").first().textContent()).includes(az6.full_name), az6.full_name);
+  await page.fill("input[type=search]", "Arizona's 6th District");
+  check("district lookup understands “Arizona's 6th District”", (await page.locator(".search-results li").first().textContent()).includes(az6.full_name));
+  await page.fill("input[type=search]", "MD-3");
+  check("a district with no new member explains why", (await page.textContent("section.search")).includes("No one new is joining Congress"));
+  await page.fill("input[type=search]", "");
   await page.screenshot({ path: `${SHOTS}/real-home.png`, fullPage: true });
 
   await page.click(".browse-link");

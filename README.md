@@ -84,6 +84,7 @@ There is no AI in the product. Cards, questions and scoring follow fixed rules o
 - [docs/testing/PRD_CHECKLIST.md](docs/testing/PRD_CHECKLIST.md): each PRD rubric item, the evidence that exists, and what's still missing.
 - [docs/testing/FIXTURE_RESULTS.md](docs/testing/FIXTURE_RESULTS.md): the test fixture's Cases A–D run against the site (`npm run test:fixture`), with
   what actually happened. These are system checks, not user tests. The fixture's three synthetic records live at `#fixture`.
+- [docs/testing/SESSION_NOTES.md](docs/testing/SESSION_NOTES.md): the interview and two reviews as reported; [docs/testing/IMPROVEMENT.md](docs/testing/IMPROVEMENT.md): district look-up, with before/after.
 - [docs/testing/INTERVIEW_GUIDE.md](docs/testing/INTERVIEW_GUIDE.md) and [docs/testing/USER_TEST_PROTOCOL.md](docs/testing/USER_TEST_PROTOCOL.md): the interview and
   the two-person user test, with a blank results log and improvement template. Fill these in only with what happens.
 

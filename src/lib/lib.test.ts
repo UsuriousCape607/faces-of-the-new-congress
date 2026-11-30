@@ -376,3 +376,42 @@ describe("Prototype 2 test fixture", () => {
     expect(d.heldBack.filter((h) => h.person).map((h) => h.id)).toEqual(["syn-04"]); // only the portrait-only record is named
   });
 });
+
+import { parsePlace, searchPeople } from "./filters";
+
+describe("look up by name, state or district", () => {
+  const P = (id: string, full_name: string, chamber: "House" | "Senate", state: string, district: number | "AL" | null): Person =>
+    ({ ...person(id, chamber, state), full_name, district });
+  const ppl = [
+    P("m", "JoAnna Mendoza", "House", "AZ", 6), P("s", "Amish Shah", "House", "AZ", 1), P("t", "James Talarico", "Senate", "TX", null),
+    P("x", "Mark Teixeira", "House", "TX", 21), P("j", "Marty Jackley", "House", "SD", "AL"), P("w", "Some Wv", "House", "WV", 1),
+    P("g", "Al Greenfield", "House", "OH", 3),
+  ];
+  const ids = (q: string) => searchPeople(ppl, q).map((p) => p.id);
+
+  it("reads districts in the forms people type", () => {
+    for (const q of ["AZ-6", "az 6", "AZ6", "Arizona 6", "Arizona 6th", "Arizona's 6th District", "arizona 6th congressional district"]) {
+      expect(ids(q)[0], q).toBe("m");
+    }
+    expect(ids("SD-AL")).toEqual(["j"]);
+    expect(ids("South Dakota at-large")).toEqual(["j"]);
+  });
+
+  it("lists a state's new members, Senate first, and can narrow to a chamber", () => {
+    expect(ids("Texas")).toEqual(["t", "x"]);
+    expect(ids("TX")).toEqual(["t", "x"]);
+    expect(ids("Texas senate")).toEqual(["t"]);
+    expect(ids("tx house")).toEqual(["x"]);
+    expect(ids("Virginia")).toEqual([]); // West Virginia is a different state
+    expect(ids("west virginia")).toEqual(["w"]);
+  });
+
+  it("still finds names, and doesn't mistake a name for a place", () => {
+    expect(ids("mendoza")).toEqual(["m"]);
+    expect(ids("Al Greenfield")).toEqual(["g"]); // "Al" is not Alabama here
+    expect(parsePlace("Al Greenfield")).toBeNull();
+    expect(parsePlace("Mary Peltola")).toBeNull();
+    expect(parsePlace("MD-3")).toEqual({ state: "MD", district: 3, chamber: "House" });
+    expect(ids("MD-3")).toEqual([]); // no new member there; the page explains why
+  });
+});

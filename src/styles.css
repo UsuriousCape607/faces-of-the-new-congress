@@ -459,3 +459,4 @@ details > summary::before { transition: transform var(--t-move) var(--ease-sprin
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --line: #6b768a; --line-strong: #a9b3c4; --muted: #c1c8d4; }
 }
+.search-count { margin: 10px 0 0; }
