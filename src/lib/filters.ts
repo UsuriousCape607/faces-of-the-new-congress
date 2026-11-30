@@ -29,8 +29,18 @@ export function applyFilters(people: readonly Person[], f: Filters, status: Reco
 }
 
 export function filterLabel(f: Filters): string {
-  const base = { all: "All", House: "House", Senate: "Senate", review: "Review again" }[f.view];
+  const base = { all: "Everyone", House: "House reps", Senate: "Senators", review: "Review again" }[f.view];
   return [base, f.state ? stateName(f.state) : "", f.party].filter(Boolean).join(" · ");
+}
+
+/**
+ * What the Study and Quiz buttons act on, in words: "112 House reps", "12 senators", "14 House reps in Texas",
+ * "3 Republican senators". Added after a tester asked for a reps-only quiz that already existed but didn't say so.
+ */
+export function scopeCount(f: Filters, n: number): string {
+  const [one, many] = ({ all: ["new member", "new members"], House: ["House rep", "House reps"],
+    Senate: ["senator", "senators"], review: ["card to review", "cards to review"] } as const)[f.view];
+  return `${n} ${f.party ? `${f.party} ` : ""}${n === 1 ? one : many}${f.state ? ` in ${stateName(f.state)}` : ""}`;
 }
 
 /**

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import type { Person } from "../types";
-import { applyFilters, inScope, NO_FILTERS, searchByName } from "./filters";
+import { applyFilters, filterLabel, inScope, NO_FILTERS, scopeCount, searchByName } from "./filters";
 import { clearProgress, loadStatus, loadStudied, progressKey, saveStatus, saveStudied } from "./progress";
 import { buildQuiz, isCorrect, scoreQuiz } from "./quiz";
 import { parseHash, toHash } from "./route";
@@ -413,5 +413,21 @@ describe("look up by name, state or district", () => {
     expect(parsePlace("Mary Peltola")).toBeNull();
     expect(parsePlace("MD-3")).toEqual({ state: "MD", district: 3, chamber: "House" });
     expect(ids("MD-3")).toEqual([]); // no new member there; the page explains why
+  });
+});
+
+describe("scope wording on the home buttons", () => {
+  it("names the chamber, state and party the buttons act on", () => {
+    expect(scopeCount({ ...NO_FILTERS, view: "House" }, 112)).toBe("112 House reps");
+    expect(scopeCount({ ...NO_FILTERS, view: "Senate" }, 1)).toBe("1 senator");
+    expect(scopeCount({ ...NO_FILTERS, view: "House", state: "TX" }, 14)).toBe("14 House reps in Texas");
+    expect(scopeCount({ ...NO_FILTERS, view: "Senate", party: "Republican" }, 3)).toBe("3 Republican senators");
+    expect(scopeCount(NO_FILTERS, 124)).toBe("124 new members");
+    expect(scopeCount({ ...NO_FILTERS, view: "review" }, 2)).toBe("2 cards to review");
+  });
+  it("labels the study and quiz headers the same way", () => {
+    expect(filterLabel({ ...NO_FILTERS, view: "House" })).toBe("House reps");
+    expect(filterLabel({ ...NO_FILTERS, view: "Senate", state: "TX" })).toBe("Senators · Texas");
+    expect(filterLabel(NO_FILTERS)).toBe("Everyone");
   });
 });

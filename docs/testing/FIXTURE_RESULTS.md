@@ -1,7 +1,7 @@
 # Prototype 2 test fixture — Cases A–D (system checks)
 
-**What this is:** an automated run of the fixture's Cases A–D against the built site, by the builder, on 2026-11-30 03:54 UTC
-(commit `11ec97d`, headless Chromium, desktop 1280 × 860). Every “Actual” cell is text read from the page during the run.
+**What this is:** an automated run of the fixture's Cases A–D against the built site, by the builder, on 2026-11-30 04:48 UTC
+(commit `98b7008`, headless Chromium, desktop 1280 × 860). Every “Actual” cell is text read from the page during the run.
 **What this is not:** a user test. No people took part; the fixture's results log for reviewers stays blank until real sessions happen.
 
 Records: `public/data/fixture-roster.json` (SYN-01 Avery Example, SYN-02 Jordan Sample, SYN-03 Casey Placeholder — fictional people,
@@ -16,18 +16,18 @@ the roster file, the `npm run validate` curator report, and the page's own load-
 | --- | --- | --- | --- | --- |
 | A | Deck size | 3 records | 3 people in the deck | Pass |
 | A | Synthetic status visible | Clearly marked as synthetic test data | Test fixture · synthetic records from the Prototype 2 test plan · not real people | Pass |
-| A | Card 1 of 3 (SYN-02) | Jordan Sample, House, Fictional Party B, marked synthetic | Jordan Sample · U.S. House · Sample State's 2nd District · First-time member of Congress · Fictional Party B · chip “Synthetic demo · not a real person” | Pass |
-| A | Card 2 of 3 (SYN-01) | Avery Example, House, Fictional Party A, marked synthetic | Avery Example · U.S. House · Example State's 1st District · First-time member of Congress · Fictional Party A · chip “Synthetic demo · not a real person” | Pass |
-| A | Move backward | Previous returns to card 1 | Card 1 of 3 shows SYN-02 | Pass |
-| A | Card 3 of 3 (SYN-03) | Casey Placeholder, Senate, Fictional Party A, marked synthetic | Casey Placeholder · U.S. Senate · Placeholder State · First-time member of Congress · Fictional Party A · chip “Synthetic demo · not a real person” | Pass |
-| A | No dropped or duplicated cards | 3 distinct records | seen SYN-02, SYN-01, SYN-03 | Pass |
+| A | Card 1 of 3 (SYN-03) | Casey Placeholder, Senate, Fictional Party A, marked synthetic | Casey Placeholder · U.S. Senate · Placeholder State · First-time member of Congress · Fictional Party A · chip “Synthetic demo · not a real person” | Pass |
+| A | Card 2 of 3 (SYN-02) | Jordan Sample, House, Fictional Party B, marked synthetic | Jordan Sample · U.S. House · Sample State's 2nd District · First-time member of Congress · Fictional Party B · chip “Synthetic demo · not a real person” | Pass |
+| A | Move backward | Previous returns to card 1 | Card 1 of 3 shows SYN-03 | Pass |
+| A | Card 3 of 3 (SYN-01) | Avery Example, House, Fictional Party A, marked synthetic | Avery Example · U.S. House · Example State's 1st District · First-time member of Congress · Fictional Party A · chip “Synthetic demo · not a real person” | Pass |
+| A | No dropped or duplicated cards | 3 distinct records | seen SYN-03, SYN-02, SYN-01 | Pass |
 | A | Progress / end of set | Set ends after 3 cards | 3 cards · 0 marked “I know this” · 0 in Review again | Pass |
-| B | Question 1: choices | All three unique names offered | Avery Example / Casey Placeholder / Jordan Sample | Pass |
-| B | Question 1: answer key | SYN-02 → Jordan Sample is correct | picked Jordan Sample: “Correct” | Pass |
-| B | Question 2: choices | All three unique names offered | Avery Example / Jordan Sample / Casey Placeholder | Pass |
-| B | Question 2: answer key | SYN-03 → Casey Placeholder is correct | picked Casey Placeholder: “Correct” | Pass |
-| B | Question 3: choices | All three unique names offered | Casey Placeholder / Jordan Sample / Avery Example | Pass |
-| B | Question 3: answer key | SYN-01 → Avery Example is correct | picked Avery Example: “Correct” | Pass |
+| B | Question 1: choices | All three unique names offered | Jordan Sample / Casey Placeholder / Avery Example | Pass |
+| B | Question 1: answer key | SYN-03 → Casey Placeholder is correct | picked Casey Placeholder: “Correct” | Pass |
+| B | Question 2: choices | All three unique names offered | Avery Example / Casey Placeholder / Jordan Sample | Pass |
+| B | Question 2: answer key | SYN-01 → Avery Example is correct | picked Avery Example: “Correct” | Pass |
+| B | Question 3: choices | All three unique names offered | Jordan Sample / Casey Placeholder / Avery Example | Pass |
+| B | Question 3: answer key | SYN-02 → Jordan Sample is correct | picked Jordan Sample: “Correct” | Pass |
 | B | Summary | Summary reached with 3 attempted questions | 3 of 3 correct | Pass |
 | C | Wrong answer on SYN-02 | Marked incorrect; correct name revealed after the attempt | “Not quite”; revealed “Jordan Sample”; choice labels: Your answer / Correct answer | Pass |
 | C | Score after one miss | 2 of 3, each question counted once | 2 of 3 correct | Pass |

@@ -76,6 +76,18 @@ try {
   await page.fill("input[type=search]", "MD-3");
   check("a district with no new member explains why", (await page.textContent("section.search")).includes("No one new is joining Congress"));
   await page.fill("input[type=search]", "");
+
+  // House-only quiz (a tester who will work in the House asked for one): the choice and both buttons name the scope.
+  const houseReal = carded.filter((r) => r.chamber === "House" && r.entry_status !== "chamber-switch").length;
+  await page.click(".segmented label:has-text('House reps')");
+  check("House reps: Study says it covers only House reps", (await page.textContent(".start-actions .btn-primary .btn-sub")).trim() === `${houseReal} House reps`);
+  check("House reps: Quick quiz says it draws only from House reps", (await page.textContent(".start-actions .btn:not(.btn-primary) .btn-sub")).trim() === `10 questions from ${houseReal} House reps`);
+  await page.click(".start-actions .btn:not(.btn-primary)");
+  await page.waitForSelector(".choice");
+  check("House reps quiz: the header names the scope", (await page.textContent(".view-title")).includes("House reps"));
+  await page.goto(BASE);
+  await page.waitForSelector(".summary");
+  await page.click(".segmented label:has-text('Everyone')");
   await page.screenshot({ path: `${SHOTS}/real-home.png`, fullPage: true });
 
   await page.click(".browse-link");
@@ -112,13 +124,13 @@ try {
   // 3. Filters.
   const houseN = demo.records.filter((r) => r.chamber === "House").length;
   const senateN = demo.records.length - houseN;
-  await page.click(".segmented label:has-text('Senate')");
-  check("Senate filter narrows the study set", (await page.textContent(".start-actions .btn-primary .btn-sub")).includes(`${senateN} card`));
-  await page.click(".segmented label:has-text('House')");
-  check("House filter narrows the study set", (await page.textContent(".start-actions .btn-primary .btn-sub")).includes(`${houseN} card`));
+  await page.click(".segmented label:has-text('Senators')");
+  check("Senators filter narrows the study set and says so", (await page.textContent(".start-actions .btn-primary .btn-sub")).includes(`${senateN} senator`));
+  await page.click(".segmented label:has-text('House reps')");
+  check("House reps filter narrows the study set and says so", (await page.textContent(".start-actions .btn-primary .btn-sub")).includes(`${houseN} House rep`));
   await page.click(".segmented label:has-text('Review again')");
   check("empty Review again disables Study and explains why", await page.isDisabled(".start-actions .btn-primary") && (await page.textContent(".setup")).includes("Review again is empty"));
-  await page.click(".segmented label:has-text('All')");
+  await page.click(".segmented label:has-text('Everyone')");
 
   // 4. Name search (accent-insensitive) opens that card with the answer shown.
   const accented = demo.records.find((r) => /[^\x00-\x7F]/.test(r.full_name)) ?? demo.records[0];
@@ -199,7 +211,7 @@ try {
   check("Review again survives a refresh", (await reviewCount(page)) === 1);
 
   // 7. Quiz: shuffled choices keyed by record ID, feedback, missed cards → review.
-  await page.click(".segmented label:has-text('All')");
+  await page.click(".segmented label:has-text('Everyone')");
   await page.click(".start-actions .btn:not(.btn-primary)");
   await page.waitForSelector(".choice");
   const total = Number((await page.textContent(".quiz .counter")).match(/of (\d+)/)[1]);
@@ -256,9 +268,10 @@ try {
   await page.goto(`${BASE}#demo`);
   await page.waitForSelector(".summary");
   await page.click(".mini-seg label:has-text('Name → face')");
-  check("quiz button reflects the chosen direction", (await page.textContent(".start-actions .btn:not(.btn-primary)")).includes("name → face"));
+  check("direction toggle shows the chosen direction", ((await page.getAttribute(".mini-seg label:has-text('Name → face')", "class")) ?? "").includes("is-on"));
   await page.click(".start-actions .btn:not(.btn-primary)");
   await page.waitForSelector(".face-choice img");
+  check("quiz header names the direction", (await page.textContent(".view-title")).includes("name → face"));
   const ids = await page.locator(".face-choice").evaluateAll((els) => els.map((e) => e.dataset.id));
   const heading = await page.textContent("#quiz-q");
   const target = ids.map((id) => byId.get(id)).find((r) => heading.includes(r.full_name));

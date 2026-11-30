@@ -57,8 +57,10 @@ Whether R2 is the same person as I1 isn't stated, so they're kept apart.
 Clarity "basically instant"; both got the hang of it within 1–2 minutes.
 
 ## What the current build already does about these
-- **House-only quiz (R2):** on the home page, choose **House** under “Choose cards”, then **Quick quiz**. The quiz uses
-  only House members (112 new representatives). Whether that option was clear to R2 wasn't recorded. A good retest task:
-  "Quiz yourself on only the new House members" — note whether they find it without help.
+- **House-only quiz (R2):** this already worked when R2 reviewed the site (choose **House**, then **Quick quiz**), so the
+  request suggests it wasn't easy to see. Since Nov 30 the choice reads **House reps** under “Who do you want to
+  practice?” and the quiz button says “10 questions from 112 House reps”; see improvement 2 in
+  [IMPROVEMENT.md](IMPROVEMENT.md). Retest task: "Quiz yourself on only the new House members", noting whether they find
+  it without help.
 - **District lookup (R1):** added after testing; see [IMPROVEMENT.md](IMPROVEMENT.md).
 - **Current representatives (R1):** not included; the deck covers only people new to Congress. Possible next step.

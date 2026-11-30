@@ -1,7 +1,7 @@
 import { useId, useMemo, useRef, useState } from "react";
 import type { LoadedDeck, Person } from "../types";
 import type { Progress } from "../lib/useProgress";
-import { applyFilters, inScope, parsePlace, searchPeople, type Filters, type ViewFilter } from "../lib/filters";
+import { applyFilters, inScope, parsePlace, scopeCount, searchPeople, type Filters, type ViewFilter } from "../lib/filters";
 import { QUIZ_LENGTH } from "../lib/quiz";
 import { plural } from "../lib/format";
 import { ordinal, seatLabel, stateName } from "../lib/states";
@@ -88,9 +88,9 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
       </section>
 
       <section className="setup" aria-labelledby="setup-title">
-        <h2 id="setup-title" className="section-title view-focus" tabIndex={-1}>Choose cards</h2>
+        <h2 id="setup-title" className="section-title view-focus" tabIndex={-1}>Who do you want to practice?</h2>
         <fieldset className="segmented">
-          <legend className="sr-only">Show</legend>
+          <legend className="sr-only">Practice</legend>
           {(() => {
             const i = (["all", "House", "Senate", "review"] as ViewFilter[]).indexOf(filters.view);
             return <span className="seg-thumb" aria-hidden="true" style={{ "--i": i, "--c2": i % 2, "--r2": Math.floor(i / 2) } as React.CSSProperties} />;
@@ -99,7 +99,7 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
             <label key={v} className={filters.view === v ? "is-on" : ""}>
               <input type="radio" name={filterName} value={v} checked={filters.view === v}
                 onChange={() => setFilters({ ...filters, view: v })} />
-              <span>{{ all: "All", House: "House", Senate: "Senate", review: "Review again" }[v]}</span>
+              <span>{{ all: "Everyone", House: "House reps", Senate: "Senators", review: "Review again" }[v]}</span>
               <span className="seg-count">{counts[v]}</span>
             </label>
           ))}
@@ -138,10 +138,10 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
 
         <div className="start-actions">
           <button className="btn btn-primary btn-big" disabled={!studyIds.length} onClick={() => onStudy(studyIds)}>
-            <span>Study cards</span><span className="btn-sub">{plural(studyIds.length, "card")}</span>
+            <span>Study cards</span><span className="btn-sub">{scopeCount(filters, studyIds.length)}</span>
           </button>
           <button className="btn btn-big" disabled={!active.length} onClick={() => onQuiz(active.map((p) => p.id))}>
-            <span>Quick quiz</span><span className="btn-sub">{quizLen ? plural(quizLen, "question") : "no questions"} · {filters.quizDirection === "name" ? "name → face" : "face → name"}</span>
+            <span>Quick quiz</span><span className="btn-sub">{quizLen ? `${plural(quizLen, "question")} from ${scopeCount(filters, active.length)}` : "no questions"}</span>
           </button>
         </div>
         <div className="study-options">
@@ -172,7 +172,7 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
           <p className="note small" role="status">
             {filters.view === "review"
               ? "Review again is empty. Mark cards with “Review again” while studying, or miss one in a quiz, and they’ll collect here."
-              : "No cards match these filters. Try All or clear the state and party filters."}
+              : "No cards match these filters. Try Everyone or clear the state and party filters."}
           </p>
         )}
         {people.length > 0 && people.length < 4 && <p className="note small">Practice fixture: with fewer than four people, each quiz question lists every name.</p>}

@@ -12,15 +12,15 @@ someone in the same role) is what counts as evidence.
 | Rubric item (points) | What exists now | Missing | Who |
 | --- | --- | --- | --- |
 | 1.1 Problem, target user, goals, pain points (1.0) | The problem as relayed by the instructor's contact; the product scope | Goals and pain points in the user's own words | You |
-| 1.2 Research + ≥ 1 real user interview (1.0) | October interviews were on other concepts (don't count) | **Interview the contact, or someone in the same role**: [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md) | **You** |
+| 1.2 Research + ≥ 1 real user interview (1.0) | I1, a person who works on the Hill ([SESSION_NOTES.md](SESSION_NOTES.md)) | Consent to quote | **You** |
 | 2.1 Existing solutions, strengths/limits (1.0) | Candidate list below (verify before citing) | Short comparison on the criteria the interviewee cares about (speed before a meeting, accuracy, cost) | You (+ Claude can draft) |
 | 2.2 Unmet needs grounded in research (1.0) | Hypotheses only | Tie each unmet need to something the interviewee or testers said | You |
 | 3.1 Solution, features, journey (1.0) | Live site: study by state/chamber, face → name and name → face quizzes, review misses, browse, search, sources on every card | Write-up | Claude can draft |
 | 3.2 Tools and when AI is/isn't appropriate (1.0) | Claude Code built it; **no AI in the product** (fixed rules for cards and scoring, so no invented facts or mismatched faces); deterministic data pipeline; licences checked by rules | Write-up | Claude can draft |
 | 4.1 Data sources, access, limits (0.5) | README “How the roster was built”; [SPOT_CHECKS.md](../../data/roster-build/SPOT_CHECKS.md) (13/14 confirmed, 0 contradicted); unofficial status; 2 people without licensed photos; 4 open seats; no committee data yet (assigned in December–January) | Write-up | Claude can draft |
-| 4.2 Testing with ≥ 2 different target users (1.0) | Protocol with meeting-prep tasks: [USER_TEST_PROTOCOL.md](USER_TEST_PROTOCOL.md) | **Two sessions** with people who meet Congress for work (proxies only if necessary, stated as a limitation) | **You** |
-| 4.3 Results: expected vs. actual, pass/fail, feedback (0.5) | System checks: [FIXTURE_RESULTS.md](FIXTURE_RESULTS.md) (30/30, Cases A–D); 99 browser checks in CI | The user rows of the results log | **You** |
-| 5.1 One improvement from testing, before/after (1.0) | Nothing yet, on purpose: it must come from what testers do | Observed problem → change → retest → screenshots | **You** observe, Claude builds |
+| 4.2 Testing with ≥ 2 different target users (1.0) | Two reviews: R1 (general public), R2 (prospective House staffer); comments only, no task results recorded | Structured tasks from [USER_TEST_PROTOCOL.md](USER_TEST_PROTOCOL.md) if time allows | **You** |
+| 4.3 Results: expected vs. actual, pass/fail, feedback (0.5) | System checks: [FIXTURE_RESULTS.md](FIXTURE_RESULTS.md) (30/30, Cases A–D); 106 browser checks in CI; reviewer feedback | Per-task results from people | **You** |
+| 5.1 One improvement from testing, before/after (1.0) | Two, with before/after screenshots: district look-up (R1), House-only scope made explicit (R2): [IMPROVEMENT.md](IMPROVEMENT.md) | Retest each with a person | **You** |
 | 5.2 Functional prototype / accessible demo (0.5) | https://usuriouscape607.github.io/faces-of-the-new-congress/ (public) | — | Done |
 | 5.3 Limitations and next steps (0.5) | README “What's not done” | Add what testing shows | Claude can draft |
 
