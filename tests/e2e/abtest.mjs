@@ -152,6 +152,47 @@ try {
   check("…and doesn't move on by itself, so the spelling can be read", typoStayed);
   await ctx2.close();
 
+  // Every answer waits for Continue (a tester asked for time to read after a right answer), and on a phone the
+  // feedback and Continue are brought on screen; the next face starts at the top. Laptops don't move.
+  const rightAnswer = async (pg) => {
+    await pg.goto(`${BASE}#congress-drill`);
+    await pg.waitForSelector(".drill .choices");
+    await pg.waitForTimeout(500);
+    const who = await personAt(pg, ".drill .portrait img");
+    await pg.locator(".drill .choice", { has: pg.locator(".choice-name", { hasText: new RegExp(`^${esc(who.full_name)}$`) }) }).click();
+  };
+  const inView = (pg) => pg.evaluate(() => {
+    const b = document.querySelector(".drill .btn-wide").getBoundingClientRect();
+    const f = document.querySelector(".drill .feedback").getBoundingClientRect();
+    const h = document.querySelector(".site-header").getBoundingClientRect().bottom;
+    return b.bottom <= innerHeight && f.top >= h - 1;
+  });
+  const ctx3 = await browser.newContext(phoneOpts);
+  const p3 = await ctx3.newPage();
+  watch(p3);
+  await rightAnswer(p3);
+  await p3.waitForTimeout(3000);
+  check("a right answer waits for Continue (still showing after 3 s)", !!(await p3.$(".drill .feedback.ok")));
+  check("on a phone, the answer and Continue are brought on screen", await inView(p3), `scrolled ${await p3.evaluate(() => scrollY)}px`);
+  await p3.click(".drill .btn-wide");
+  await p3.waitForFunction(() => !document.querySelector(".drill .feedback"));
+  check("Continue brings the next face back to the top", (await p3.evaluate(() => scrollY)) === 0);
+  await ctx3.close();
+  const ctx4 = await browser.newContext({ ...phoneOpts, reducedMotion: "reduce" });
+  const p4 = await ctx4.newPage();
+  watch(p4);
+  await rightAnswer(p4);
+  await p4.waitForTimeout(60);
+  check("with reduced motion, the answer is brought on screen at once (no glide)", await inView(p4));
+  await ctx4.close();
+  const ctx5 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const p5 = await ctx5.newPage();
+  watch(p5);
+  await rightAnswer(p5);
+  await p5.waitForTimeout(600);
+  check("on a laptop the page doesn't move after an answer (it already fits)", (await p5.evaluate(() => scrollY)) === 0 && (await inView(p5)));
+  await ctx5.close();
+
   // 2. The user test, on a phone, with a fake clock so the 5-minute limit can be checked.
   const tctx = await browser.newContext({ ...phoneOpts, permissions: ["clipboard-read", "clipboard-write"], acceptDownloads: true });
   const t = await tctx.newPage();

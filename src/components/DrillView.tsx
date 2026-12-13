@@ -5,6 +5,7 @@ import { haptic } from "../lib/haptic";
 import { plural } from "../lib/format";
 import { seatLabel } from "../lib/states";
 import { portraitSrc } from "../lib/deck";
+import { prefersReducedMotion } from "../lib/spring";
 import Icon from "./Icon";
 import PersonFacts from "./PersonFacts";
 import Portrait from "./Portrait";
@@ -35,8 +36,21 @@ const isExact = (typed: string, fullName: string) => {
   return !!last && (t === last || t.endsWith(` ${last}`));
 };
 
-/** A right answer moves on by itself after this long (the Continue button is there sooner). */
-const AUTO_CONTINUE_MS = 1300;
+/**
+ * Every answer waits for Continue, right or wrong, so there's time to read the card (a tester asked for this: right
+ * answers used to move on by themselves after 1.3 seconds). On a phone the feedback and Continue land below the screen,
+ * so bring them into view: scroll only as far as needed, never so far that the top of the feedback slides under the
+ * sticky header, and not at all when they already fit (laptops). Reduced motion jumps instead of gliding.
+ */
+function revealFeedback(feedback: HTMLElement | null, button: HTMLElement | null) {
+  if (!feedback || !button) return;
+  const viewport = window.visualViewport?.height ?? window.innerHeight;
+  const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+  const need = button.getBoundingClientRect().bottom + 16 - viewport;
+  const room = feedback.getBoundingClientRect().top - Math.max(0, header) - 12;
+  const by = Math.min(need, room);
+  if (by > 1) window.scrollBy({ top: by, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
 
 /**
  * Drill (Prototype 3, version B): the app runs the practice. Pick the name from four; the next time that face comes up,
@@ -55,12 +69,13 @@ export default function DrillView({ ids, people, label, mode, announce, onAnswer
   const choices = useMemo(() => (currentId ? drillChoices(currentId, setIds) : []), [currentId, drill.answers]);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const focusAfter = useRef<"heading" | "next" | null>(null);
-  const timer = useRef<number | null>(null);
 
   const cont = useCallback(() => {
-    if (timer.current) { window.clearTimeout(timer.current); timer.current = null; }
     if (!pending) return;
+    // The next face starts at the top, with its portrait in full view.
+    if (window.scrollY > 0) window.scrollTo({ top: 0 });
     const next = drillAnswer(drill, pending.correct);
     setDrill(next);
     setPending(null);
@@ -84,12 +99,7 @@ export default function DrillView({ ids, people, label, mode, announce, onAnswer
     focusAfter.current = "next";
     const facts = `${person.full_name}, ${seatLabel(person)}.`;
     announce(p.correct ? `Correct. ${facts}` : `Not quite. This is ${facts} It comes back in a moment.`);
-    // Move on by itself only after a clean right answer; a near-miss spelling stays up so the right spelling can be read.
-    const clean = p.typed === undefined || isExact(p.typed, person.full_name);
-    if (p.correct && clean) timer.current = window.setTimeout(() => { timer.current = null; nextRef.current?.click(); }, AUTO_CONTINUE_MS);
   }, [pending, person, onSeen, onMiss, announce]);
-
-  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
 
   const choose = useCallback((id: string) => {
     if (!currentId) return;
@@ -111,7 +121,10 @@ export default function DrillView({ ids, people, label, mode, announce, onAnswer
 
   useEffect(() => {
     if (focusAfter.current === "heading" && stage === "choose") headingRef.current?.focus({ preventScroll: true });
-    if (focusAfter.current === "next") nextRef.current?.focus({ preventScroll: true });
+    if (focusAfter.current === "next") {
+      nextRef.current?.focus({ preventScroll: true });
+      revealFeedback(feedbackRef.current, nextRef.current);
+    }
     focusAfter.current = null;
   });
 
@@ -212,7 +225,7 @@ export default function DrillView({ ids, people, label, mode, announce, onAnswer
           ) : null}
 
           {pending && (
-            <div className={`feedback ${pending.correct ? "ok" : "bad"}`}>
+            <div className={`feedback ${pending.correct ? "ok" : "bad"}`} ref={feedbackRef}>
               <p className="feedback-head"><Icon name={pending.correct ? "check" : "x"} size={20} />{pending.correct ? "Correct" : "Not quite"}</p>
               {pending.typed !== undefined && (
                 <p className="small typed-echo">
