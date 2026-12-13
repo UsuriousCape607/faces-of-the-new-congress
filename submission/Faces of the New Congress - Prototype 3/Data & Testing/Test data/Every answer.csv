@@ -1,0 +1,73 @@
+tester_in_log,tester,session_id,test,version,record_id,name,typed,auto_check,moderator_override,counted_right,knew_before,seconds
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,randy-villegas-ca-22,Randy Villegas,,wrong,,0,0,5.4
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,jasmine-clark-ga-13,Jasmine Clark,,wrong,,0,0,1.9
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,robert-white-dc-al,Robert White,,wrong,,0,0,2.2
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,jace-yarbrough-tx-32,Jace Yarbrough,,wrong,,0,0,4.9
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,j-d-ford-in-05,J. D. Ford,,wrong,,0,0,4.7
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,melat-kiros-co-01,Melat Kiros,,wrong,,0,0,1.4
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,jessica-steinmann-tx-08,Jessica Steinmann,,wrong,,0,0,1.3
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,marni-von-wilpert-ca-48,Marni von Wilpert,,wrong,,0,0,1.4
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,darializa-avila-chevalier-ny-13,Darializa Avila Chevalier,Chevalier,right,,1,0,5.4
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,mark-lamb-az-05,Mark Lamb,Lamb,right,,1,0,8.0
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,jon-bonck-tx-38,Jon Bonck,,wrong,,0,0,3.6
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 1,flashcards,sam-forstag-mt-01,Sam Forstag,,wrong,,0,0,1.7
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,sean-mccann-mi-04,Sean McCann,,wrong,,0,0,12.1
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,lakesha-womack-nc-14,LaKesha Womack,Womack,right,,1,0,3.7
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,joe-strada-fl-11,Joe Strada,Strada,right,,1,0,3.2
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,bob-brooks-pa-07,Bob Brooks,,wrong,,0,0,4.9
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,amish-shah-az-01,Amish Shah,Shah,right,,1,0,2.9
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,katy-padilla-stout-tx-23,Katy Padilla Stout,Stout,right,,1,0,2.8
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,jake-johnson-mn-01,Jake Johnson,Johnson,right,,1,0,5.6
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,adrian-boafo-md-05,Adrian Boafo,Boafo,right,,1,0,7.6
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,jim-kingston-ga-01,Jim Kingston,Kingston,right,,1,0,5.7
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,brent-taylor-tn-09,Brent Taylor,Gallrein,wrong,,0,0,6.7
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,ed-gallrein-ky-04,Ed Gallrein,Gallrein,right,,1,0,3.3
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,round 2,drill,micah-lasher-ny-12,Micah Lasher,Lasher,right,,1,0,3.7
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,jace-yarbrough-tx-32,Jace Yarbrough,Yarbrough,right,,1,0,13.8
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,randy-villegas-ca-22,Randy Villegas,Villegas,right,,1,0,2.8
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,jessica-steinmann-tx-08,Jessica Steinmann,Steinmann,right,,1,0,32.3
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,jon-bonck-tx-38,Jon Bonck,Bonck,right,,1,0,14.3
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,melat-kiros-co-01,Melat Kiros,Kiros,right,,1,0,3.3
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,marni-von-wilpert-ca-48,Marni von Wilpert,Wilpert,right,,1,0,2.7
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,sam-forstag-mt-01,Sam Forstag,Forstag,right,,1,0,17.6
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,mark-lamb-az-05,Mark Lamb,Lamb,right,,1,0,2.1
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,j-d-ford-in-05,J. D. Ford,Ford,right,,1,0,2.0
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,robert-white-dc-al,Robert White,White,right,,1,0,13.9
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,darializa-avila-chevalier-ny-13,Darializa Avila Chevalier,Chevalier,right,,1,0,3.0
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 1,drill,jasmine-clark-ga-13,Jasmine Clark,Clark,right,,1,0,14.0
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,adrian-boafo-md-05,Adrian Boafo,Boafo,right,,1,0,3.4
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,jim-kingston-ga-01,Jim Kingston,Kingston,right,,1,0,5.6
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,joe-strada-fl-11,Joe Strada,Strada,right,,1,0,2.2
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,bob-brooks-pa-07,Bob Brooks,Taylor,wrong,,0,0,3.6
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,sean-mccann-mi-04,Sean McCann,Abbott,wrong,,0,0,8.5
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,ed-gallrein-ky-04,Ed Gallrein,Taylor,wrong,,0,0,23.2
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,jake-johnson-mn-01,Jake Johnson,Clark,wrong,,0,0,11.5
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,micah-lasher-ny-12,Micah Lasher,Lasher,right,,1,0,3.8
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,katy-padilla-stout-tx-23,Katy Padilla Stout,Stout,right,,1,0,1.8
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,brent-taylor-tn-09,Brent Taylor,,wrong,,0,0,4.8
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,lakesha-womack-nc-14,LaKesha Womack,,wrong,,0,0,1.3
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,round 2,flashcards,amish-shah-az-01,Amish Shah,Shah,right,,1,0,2.2
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,randy-villegas-ca-22,Randy Villegas,Randy Villegas,right,,1,0,5.1
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,jasmine-clark-ga-13,Jasmine Clark,Jasmine Clark,right,,1,0,5.1
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,jace-yarbrough-tx-32,Jace Yarbrough,Manbrough,wrong,,0,0,21.2
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,sam-forstag-mt-01,Sam Forstag,,wrong,,0,0,3.4
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,jon-bonck-tx-38,Jon Bonck,Bonck,right,,1,0,4.9
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,jessica-steinmann-tx-08,Jessica Steinmann,Jessica Steinmann,right,,1,0,6.0
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,melat-kiros-co-01,Melat Kiros,Melat Kiros,right,,1,0,5.4
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,darializa-avila-chevalier-ny-13,Darializa Avila Chevalier,Chevalier,right,,1,0,4.5
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,j-d-ford-in-05,J. D. Ford,J.D. Ford,right,,1,0,4.3
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,marni-von-wilpert-ca-48,Marni von Wilpert,Marni von Welpert,right,,1,0,15.7
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,mark-lamb-az-05,Mark Lamb,Lamb,right,,1,0,4.0
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 1,flashcards,robert-white-dc-al,Robert White,Robert White,right,,1,0,4.1
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,lakesha-womack-nc-14,LaKesha Womack,womack,right,,1,0,3.6
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,ed-gallrein-ky-04,Ed Gallrein,Gallrein,right,,1,0,6.3
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,joe-strada-fl-11,Joe Strada,Strada,right,,1,0,3.1
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,sean-mccann-mi-04,Sean McCann,McCann,right,,1,0,3.2
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,katy-padilla-stout-tx-23,Katy Padilla Stout,Stout,right,,1,0,2.4
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,jim-kingston-ga-01,Jim Kingston,Kingston,right,,1,0,3.7
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,amish-shah-az-01,Amish Shah,Shah,right,,1,0,2.3
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,bob-brooks-pa-07,Bob Brooks,Brooks,right,,1,0,4.0
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,brent-taylor-tn-09,Brent Taylor,Taylor,right,,1,0,6.1
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,jake-johnson-mn-01,Jake Johnson,Johnson,right,,1,0,3.2
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,micah-lasher-ny-12,Micah Lasher,Lasher,right,,1,0,2.8
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,round 2,drill,adrian-boafo-md-05,Adrian Boafo,Boafo,right,,1,0,5.1

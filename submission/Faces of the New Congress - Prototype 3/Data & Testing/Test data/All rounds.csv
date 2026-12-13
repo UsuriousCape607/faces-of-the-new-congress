@@ -1,0 +1,7 @@
+tester_in_log,tester,session_id,round,version,face_set,study_seconds,study_ended,cards_or_questions,answers_shown_or_right,drill_learned,test_right,test_total,right_excluding_known_before,total_excluding_known_before,test_seconds,ease_1_5,confidence_1_5,preference,latest_retest_right_excluding_known_before,latest_retest_total_excluding_known_before,device,started,completed
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,1,flashcards,1,48,ready,16,11,,2,12,2,12,42,5,3,drill,,,touch,2026-12-13T04:09:48.920Z,2026-12-13T04:19:03.035Z
+T1,T1,4bf343b2-be29-4609-a994-b6b7ea4a3f4d,2,drill,2,300,time,54,34,9,9,12,9,12,62,5,4,drill,,,touch,2026-12-13T04:09:48.920Z,2026-12-13T04:19:03.035Z
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,1,drill,1,271,learned,55,37,12,12,12,12,12,122,4,4,drill,,,pointer,2026-12-13T15:58:46.707Z,2026-12-13T16:11:56.346Z
+T2,T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,2,flashcards,2,123,ready,53,28,,6,12,6,12,72,5,3,drill,,,pointer,2026-12-13T15:58:46.707Z,2026-12-13T16:11:56.346Z
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,1,flashcards,1,300,time,42,41,,10,12,10,12,84,3,2,drill,,,pointer,2026-12-13T21:01:50.633Z,2026-12-13T21:13:48.028Z
+T3,T1,7f042685-f8ad-4977-a71f-91347d6019f9,2,drill,2,240,learned,53,36,12,12,12,12,12,46,5,3,drill,,,pointer,2026-12-13T21:01:50.633Z,2026-12-13T21:13:48.028Z

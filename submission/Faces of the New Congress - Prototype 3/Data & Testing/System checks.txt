@@ -1,0 +1,15 @@
+Automated checks for Faces of the New Congress
+
+These run on every push to main, and the site deploys only if all of them pass
+(GitHub Actions, .github/workflows/deploy.yml). Last full run: 2026-12-13, all passing.
+
+64 unit tests        name checking, Drill order, test sets and rotation, scoring, CSV export,
+                     moving results between phones, roster rules
+Roster check         every record and portrait file in the deck
+106 browser checks   the main site: study cards, quiz, browse, look-up, accessibility, phone layout
+50 browser checks    Drill and the user test, including 5 for the improvement: a right answer waits
+                     for Continue; on a phone the answer and Continue are on screen; the next face
+                     starts at the top; reduced motion jumps instead of scrolling; laptops don't move
+30 fixture checks    the Prototype 2 test cases A to D, run on three synthetic records
+
+These are system checks, not user tests. User testing is in Results log.pdf.
