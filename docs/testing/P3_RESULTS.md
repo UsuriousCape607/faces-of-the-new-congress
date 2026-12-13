@@ -156,3 +156,17 @@ tester and save before/after screenshots.
 | Retest (what, who) | *To do:* on the live site, after this change is deployed, hand a tester (ideally T2) a phone at `#congress-drill` and ask them to answer five faces. Note whether they read the card after a right answer and find Continue without help. |
 | Actual result after the change | *Fill in from the retest; don't estimate.* |
 | What's still not solved | Each right answer now costs one more tap, so Drill is a little slower and less “snappy” than I1 asked for. On a small phone the face scrolls mostly out of view while you read the details. The Quick quiz from Prototype 2 has the same below-the-screen Continue on phones and wasn't changed. All three test sessions used the old timing, so the A/B results describe the old Drill. |
+
+**Retest script (about 3 minutes; T2 if possible).** Use a phone if you can, since the scrolling part only happens on
+small screens. Note the device either way. Open `https://usuriouscape607.github.io/faces-of-the-new-congress/#congress-drill`
+and refresh once, so the new version loads.
+
+1. Say: “Last time you said Drill moved on too fast after a right answer. I changed it. Answer about five faces the way
+   you normally would, and say what you notice.” Don't point out the Continue button.
+2. Watch without helping: after a right answer, do they read the card (name, seat, background) before going on? Do
+   they find Continue on their own, and how (tap, scroll, Enter)?
+3. Then ask:
+   - “After a right answer, did you have enough time to read the card?”
+   - “Did tapping Continue every time feel slow or annoying?”
+   - “Is this better, worse or about the same as before? Why?”
+4. Write their answers in their words in the two rows above, with the device and whether they found Continue without help.
