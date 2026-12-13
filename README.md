@@ -74,7 +74,9 @@ npm run test-sets    # print the two face sets and the tester rotation used by t
 - **Drill (Prototype 3):** the app leads. Each face first asks you to **pick the name from four**; a few faces later
   it asks you to **type it** (the last name is enough, and one wrong letter is fine in longer names). A miss comes back two
   faces later, starting again at step 1. A face counts as learned once it's picked and then typed right. A round is 10
-  faces, with faces from Review again first; misses also go to Review again. Keys 1–4 pick a name.
+  faces, with faces from Review again first; misses also go to Review again. Keys 1–4 pick a name. Every answer, right
+  or wrong, waits for **Continue** so there's time to read the card; on a phone the page brings the answer and Continue
+  into view (a change from user testing; see [P3_RESULTS.md](docs/testing/P3_RESULTS.md) §6).
 - **User test (Prototype 3, `#congress-test`):** Flashcards vs. Drill for one tester at a time, about 20 minutes. Two matched
   sets of 12 first-time House members; the tester number rotates which version goes first and which set it gets. Each
   round has up to 5 minutes of study with a timer, then a typed-name test with no feedback, then ease and confidence

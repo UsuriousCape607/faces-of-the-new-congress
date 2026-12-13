@@ -144,12 +144,15 @@ may also favour Drill, which practises typing (plan §12).
 Pick **one problem from section 5** that you actually saw. Send it to Claude Code, then retest just that part with a
 tester and save before/after screenshots.
 
-| Field | Fill in |
+**Drill waits for Continue after every answer (from T2).**
+
+| Field | Record |
 | --- | --- |
-| Observed problem (tester, version, what happened) | |
-| Change made | |
-| Before (screenshot / commit) | |
-| After (screenshot / commit) | |
-| Retest (what, who) | |
-| Actual result after the change | |
-| What's still not solved | |
+| Observed problem (tester, version, what happened) | T2 (in person, on a computer) wrote in the app: “in Blitz's Round 1 multiple choice, if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” Confirmed in the code: a right answer moved on by itself after 1.3 seconds, while a wrong answer waited for Continue. Measured while checking it: on phones, the feedback and Continue appear 165–357 px below the screen after any answer (375 × 667: 357 px; 375 × 760: 249 px; 390 × 844: 165 px; they fit on a 1280 × 800 laptop). So on a phone, a right answer showed little more than the word “Correct” before the next face. |
+| Change made | Every answer, right or wrong, waits for **Continue** (tap, Enter or Space). On a phone, the page glides down just far enough to show the feedback and Continue, never so far that the feedback goes under the header; with reduced motion it jumps instead; on a laptop, where it already fits, nothing moves. Continue brings the next face back to the top. Commit `28ffccc`. |
+| Before (screenshot / commit) | Commit `4839bc1`, taken on a 375-px phone from the code before the change: [before-right-answer-0.3s.png](p3-before-after/before-right-answer-0.3s.png) (“Correct”, details below the screen), [before-right-answer-1.6s.png](p3-before-after/before-right-answer-1.6s.png) (the next face is already up), [before-wrong-answer-0.3s.png](p3-before-after/before-wrong-answer-0.3s.png) (a wrong answer, which stays). |
+| After (screenshot / commit) | [after-right-answer-1.6s.png](p3-before-after/after-right-answer-1.6s.png) (still showing at 1.6 s, with the name, seat, details and Continue on screen; still there at 5 s), [after-right-answer-0.3s.png](p3-before-after/after-right-answer-0.3s.png), [after-wrong-answer-0.3s.png](p3-before-after/after-wrong-answer-0.3s.png) (a wrong answer behaves the same way). |
+| Automated checks | 5 new browser checks: a right answer is still showing after 3 s; on a phone, the feedback and Continue are on screen; the next face starts at the top; with reduced motion it jumps at once; on a laptop the page doesn't move. All pass: 50/50 Prototype 3 browser checks, 106/106 other browser checks, 30/30 fixture checks, 64/64 unit tests. |
+| Retest (what, who) | *To do:* on the live site, after this change is deployed, hand a tester (ideally T2) a phone at `#congress-drill` and ask them to answer five faces. Note whether they read the card after a right answer and find Continue without help. |
+| Actual result after the change | *Fill in from the retest; don't estimate.* |
+| What's still not solved | Each right answer now costs one more tap, so Drill is a little slower and less “snappy” than I1 asked for. On a small phone the face scrolls mostly out of view while you read the details. The Quick quiz from Prototype 2 has the same below-the-screen Continue on phones and wasn't changed. All three test sessions used the old timing, so the A/B results describe the old Drill. |

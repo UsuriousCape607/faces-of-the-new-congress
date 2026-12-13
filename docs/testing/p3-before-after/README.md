@@ -14,5 +14,14 @@ but these copies don't change.
 The 12 before/after images for Prototype 2's two improvements (district look-up, House-only quiz) are in
 [`../improvement/`](../improvement/) and haven't changed.
 
-The improvement from Prototype 3 testing (PRD §5.1) doesn't exist yet. Its “before” screenshots will be saved here
-before the fix is made, so the old version is kept.
+**The improvement from Prototype 3 testing** (PRD §5.1; details in [../P3_RESULTS.md](../P3_RESULTS.md) §6): Drill waits for
+Continue after every answer, from T2's note. All shots are on a 375 × 760 phone, timed from the tap on an answer.
+
+| File | What it shows | From |
+| --- | --- | --- |
+| `before-right-answer-0.3s.png` | A right answer: “Correct”, with the details below the screen | commit `4839bc1` (code before the change) |
+| `before-right-answer-1.6s.png` | 1.6 s later: the next face is already up | commit `4839bc1` |
+| `before-wrong-answer-0.3s.png` | A wrong answer, which waits for Continue | commit `4839bc1` |
+| `after-right-answer-0.3s.png` | A right answer, as the page brings the details into view | commit `28ffccc` |
+| `after-right-answer-1.6s.png` | 1.6 s later: still showing, with the details and Continue on screen | commit `28ffccc` |
+| `after-wrong-answer-0.3s.png` | A wrong answer: same behaviour as a right one | commit `28ffccc` |

@@ -49,7 +49,9 @@ Source Serif 4 bundled via @fontsource (no external requests). Hash routes: `#co
   surnames one letter apart); don't change the seed, set size or roster mid-study, because that changes the sets.
   Rotation by tester number (T1–T4). Test rounds use in-memory progress, never saved progress; results are stored under
   `abtest:{deckId}`. Typed names count on the last name (one wrong letter allowed at 5+ letters); no feedback during the
-  test; moderator overrides are always marked. `docs/testing/P3_RESULTS.md` is filled only from real sessions, and the
+  test; moderator overrides are always marked. Testing ended 2026-12-13 with three testers (T3 was recorded as tester
+  number 1); after it, every Drill answer waits for Continue (T2's request) and `revealFeedback` scrolls it into view on
+  phones. The three sessions used the old 1.3-second auto-continue after right answers. `docs/testing/P3_RESULTS.md` is filled only from real sessions, and the
   e2e's tester note must stay obviously synthetic.
 
 ## Checks
