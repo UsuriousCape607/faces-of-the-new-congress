@@ -204,7 +204,7 @@ try {
   await t.waitForSelector(".pick");
   check("preference must be chosen before going on", await t.isDisabled(".actions .btn-primary"));
   await t.click(".pick-option:has-text('Drill')");
-  await t.fill(".note-box", "Typing made it stick.");
+  await t.fill(".note-box", "Automated browser check: not a real tester.");
   await t.click("text=Continue");
   await t.waitForSelector(".knew-grid");
   check("“knew before” lists all 24 faces with names", (await t.locator(".knew-grid li").count()) === 24);
@@ -216,14 +216,14 @@ try {
   check("results: Flashcards 11 of 12 (one “I don't know”), Drill 12 of 12 (one typo accepted)", head.includes("Flashcards 11 of 12") && head.includes("Drill 12 of 12"), head);
   const table = (await t.textContent(".test-results .data-table")).replace(/\s+/g, " ");
   check("results show the study time ended by the clock at 5:00", table.includes("5:00 (time ran out)"));
-  check("results show both ratings and the preference and note", table.includes("Ease (1–5)") && (await t.textContent(".test-results")).includes("Would open on the Metro: Drill") && (await t.textContent(".tester-note")).includes("Typing made it stick."));
+  check("results show both ratings and the preference and note", table.includes("Ease (1–5)") && (await t.textContent(".test-results")).includes("Would open on the Metro: Drill") && (await t.textContent(".tester-note")).includes("Automated browser check: not a real tester."));
   check("results name the person known before and score new faces separately", (await t.textContent(".test-results")).includes(`Knew before today: ${knewName}`) && table.includes("New faces only"));
   await t.click(".scoring summary");
   await t.click(".scoring-list li:has-text('“I don’t know”') button");
   check("the moderator can override a mark, and it is labeled", (await t.textContent(".test-results h2")).includes("Flashcards 12 of 12") && (await t.textContent(".scoring")).includes("changed by moderator"));
   await t.evaluate(() => window.scrollTo(0, 0));
   await t.waitForTimeout(300);
-  await t.screenshot({ path: `${SHOTS}/test-results.png`, fullPage: true });
+  await t.screenshot({ path: `${SHOTS}/test-results.png`, fullPage: true, clip: { x: 0, y: 0, width: 375, height: 1300 } });
   await noSideScroll(t, "test results");
   await t.click("text=Copy results");
   await t.waitForSelector(".copy-box [role=status]");

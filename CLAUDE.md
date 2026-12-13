@@ -41,6 +41,17 @@ Source Serif 4 bundled via @fontsource (no external requests). Hash routes: `#co
   `tests/fixtures/fixture-edge-cases.json`. `npm run test:fixture` writes `docs/testing/FIXTURE_RESULTS.md` from what the
   page actually shows. User-test logs in `docs/testing/` are filled only with real sessions; never pre-fill results.
 
+- Prototype 3 (2026-12-13, iteration on the instructor's Dec 8 feedback: two versions, a target user, set metrics):
+  **Drill** (`src/lib/drill.ts`, `#congress-drill`: pick from four → type it a few faces later; a miss returns two faces
+  later at step 1) and the **Flashcards-vs-Drill user test** (`src/lib/abtest.ts`, `#congress-test`). Plan, hypotheses
+  and decision rule: `docs/testing/P3_AB_TEST_PLAN.md`. The decision rule was set before testing; don't change it after
+  results come in. Test sets come from `buildTestSets` (seed 2027, 12 first-time House members each, same party mix, no
+  surnames one letter apart); don't change the seed, set size or roster mid-study, because that changes the sets.
+  Rotation by tester number (T1–T4). Test rounds use in-memory progress, never saved progress; results are stored under
+  `abtest:{deckId}`. Typed names count on the last name (one wrong letter allowed at 5+ letters); no feedback during the
+  test; moderator overrides are always marked. `docs/testing/P3_RESULTS.md` is filled only from real sessions, and the
+  e2e's tester note must stay obviously synthetic.
+
 ## Checks
-`npm test` (unit), `npm run validate` (curator report), `npm run build && npm run test:e2e` (browser checks,
-refreshes `docs/screenshots/`), `npm run test:fixture` (fixture Cases A–D).
+`npm test` (unit), `npm run validate` (curator report), `npm run build && npm run test:e2e` (browser checks: smoke.mjs and
+abtest.mjs; refreshes `docs/screenshots/`), `npm run test:fixture` (fixture Cases A–D), `npm run test-sets` (prints the P3 sets).
