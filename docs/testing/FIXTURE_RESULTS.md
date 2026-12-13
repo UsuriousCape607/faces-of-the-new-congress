@@ -1,7 +1,7 @@
 # Prototype 2 test fixture — Cases A–D (system checks)
 
-**What this is:** an automated run of the fixture's Cases A–D against the built site, by the builder, on 2026-12-13 21:30 UTC
-(commit `28ffccc`, headless Chromium, desktop 1280 × 860). Every “Actual” cell is text read from the page during the run.
+**What this is:** an automated run of the fixture's Cases A–D against the built site, by the builder, on 2026-12-13 21:53 UTC
+(commit `28ec5ac`, headless Chromium, desktop 1280 × 860). Every “Actual” cell is text read from the page during the run.
 **What this is not:** a user test. No people took part; the fixture's results log for reviewers stays blank until real sessions happen.
 
 Records: `public/data/fixture-roster.json` (SYN-01 Avery Example, SYN-02 Jordan Sample, SYN-03 Casey Placeholder — fictional people,
@@ -22,10 +22,10 @@ the roster file, the `npm run validate` curator report, and the page's own load-
 | A | Card 3 of 3 (SYN-02) | Jordan Sample, House, Fictional Party B, marked synthetic | Jordan Sample · U.S. House · Sample State's 2nd District · First-time member of Congress · Fictional Party B · chip “Synthetic demo · not a real person” | Pass |
 | A | No dropped or duplicated cards | 3 distinct records | seen SYN-01, SYN-03, SYN-02 | Pass |
 | A | Progress / end of set | Set ends after 3 cards | 3 cards · 0 marked “I know this” · 0 in Review again | Pass |
-| B | Question 1: choices | All three unique names offered | Jordan Sample / Avery Example / Casey Placeholder | Pass |
-| B | Question 1: answer key | SYN-03 → Casey Placeholder is correct | picked Casey Placeholder: “Correct” | Pass |
-| B | Question 2: choices | All three unique names offered | Avery Example / Jordan Sample / Casey Placeholder | Pass |
-| B | Question 2: answer key | SYN-02 → Jordan Sample is correct | picked Jordan Sample: “Correct” | Pass |
+| B | Question 1: choices | All three unique names offered | Avery Example / Jordan Sample / Casey Placeholder | Pass |
+| B | Question 1: answer key | SYN-02 → Jordan Sample is correct | picked Jordan Sample: “Correct” | Pass |
+| B | Question 2: choices | All three unique names offered | Jordan Sample / Avery Example / Casey Placeholder | Pass |
+| B | Question 2: answer key | SYN-03 → Casey Placeholder is correct | picked Casey Placeholder: “Correct” | Pass |
 | B | Question 3: choices | All three unique names offered | Avery Example / Casey Placeholder / Jordan Sample | Pass |
 | B | Question 3: answer key | SYN-01 → Avery Example is correct | picked Avery Example: “Correct” | Pass |
 | B | Summary | Summary reached with 3 attempted questions | 3 of 3 correct | Pass |

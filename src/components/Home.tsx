@@ -77,7 +77,7 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
           {(noPortrait > 0 || meta.pending_seats.length > 0) && (
             <p className="small">
               {[noPortrait ? `${plural(noPortrait, "person", "people")} without a usable portrait yet` : "",
-                meta.pending_seats.length ? `${plural(meta.pending_seats.length, "seat")} still open` : ""].filter(Boolean).join(" and ")} — listed
+                meta.pending_seats.length ? `${plural(meta.pending_seats.length, "seat")} still open` : ""].filter(Boolean).join(" and ")}, listed
               under <a href="#about" onClick={(e) => { e.preventDefault(); const d = document.getElementById("about") as HTMLDetailsElement | null; if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth" }); } }}>About this deck</a>.
             </p>
           )}

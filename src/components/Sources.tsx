@@ -27,7 +27,7 @@ export default function Sources({ person }: { person: Person }) {
               {person.sources.map((s, i) => (
                 <li key={i}>
                   {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> : s.title}
-                  <span className="muted"> — supports {s.supports.map((c) => CLAIM[c]).join(", ")}
+                  <br /><span className="muted">Supports {s.supports.map((c) => CLAIM[c]).join(", ")}
                     {s.checked ? `; checked ${formatDate(s.checked)}` : ""}</span>
                 </li>
               ))}

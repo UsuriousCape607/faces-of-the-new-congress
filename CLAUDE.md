@@ -4,8 +4,8 @@ Standalone repo (moved out of `how-unusual-is-my-county/faces-of-the-new-congres
 study page for people entering the 120th Congress after the 2026 midterms (GBUS-4409 AI Prototype 2).
 
 ## Stack
-React 18 + TypeScript + Vite + Vitest (same versions as the parent repo), plain CSS (`src/styles.css` tokens), Inter and
-Source Serif 4 bundled via @fontsource (no external requests). Hash routes: `#congress[-study|-quiz|-browse|-credits]`, `#demo[-…]`.
+React 18 + TypeScript + Vite + Vitest (same versions as the parent repo), plain CSS (`src/styles.css` tokens), system font
+only (no web fonts, no external requests). Hash routes: `#congress[-study|-quiz|-browse|-credits]`, `#demo[-…]`.
 
 ## Settled decisions (do not reopen without the owner)
 - No AI in the product. Deterministic cards, quiz and scoring. Do not write model identifiers into repo files.
@@ -34,7 +34,11 @@ Source Serif 4 bundled via @fontsource (no external requests). Hash routes: `#co
   momentum projection, rubber-band, velocity) and `src/lib/useCardSwipe.ts` (1:1 card drag with direction lock,
   interruptible, velocity hand-off). Non-gesture transitions use `--ease-spring`. Hover styles live only under
   `(hover: hover) and (pointer: fine)`. Every motion has a reduced-motion cross-fade equivalent.
-- Fonts: system UI font for interface text; Source Serif 4 (bundled) for the title, names and prompts.
+- Look (owner request 2026-12-13, an Apple-style pass after the cream/orange/serif version read as AI-made): system font
+  everywhere, no serif; neutral gray canvas, white borderless cards, near-black text; blue (`--accent`) only for the main
+  action, links, progress, selection and focus; filled pill buttons; iOS-style segmented controls; no uppercase eyebrow
+  labels and no coloured side stripes. Every text pair is AA-checked (list at the top of `styles.css`); increased contrast
+  restores borders.
 
 - Test fixture (Prototype 2 test plan): `public/data/fixture-roster.json` (SYN-01..03, fictional places via
   `fictional_states`, which only synthetic decks may declare) at `#fixture`, not in the deck switch; Case D records in
