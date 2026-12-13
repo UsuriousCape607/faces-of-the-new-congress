@@ -10,7 +10,7 @@ words as you wrote them down. Leave a cell blank rather than estimate. Plan, met
 | --- | --- | --- | --- | --- | --- |
 | T1 | In person (moderated) | Works on the Hill (same person as I1 in Prototype 2) | Touch screen | 2026-12-13 04:09–04:19 UTC (11:09 PM Eastern on Dec 12) | Flashcards (set 1) → Drill (set 2) |
 | T2 | In person (moderated) | A friend (role not stated; count as a proxy in the write-up unless they meet members of Congress for work) | Computer (mouse or trackpad), not a phone | 2026-12-13 15:58–16:11 UTC (10:58 AM Eastern) | Drill (set 1) → Flashcards (set 2) |
-| T3 | | | | | Flashcards (set 2) → Drill (set 1) |
+| T3 | | | Computer (mouse or trackpad), not a phone | 2026-12-13 21:01–21:13 UTC (4:01 PM Eastern) | Flashcards (set 1) → Drill (set 2). The site recorded tester number 1, so T3 got T1's sets; planned was Flashcards (set 2) → Drill (set 1) |
 | T4 | Not run | Owner decided on 2026-12-13 to stop after T3 | | | (would have been Drill, set 2 → Flashcards, set 1) |
 
 ## 2. Per-tester results (from each tester's results screen)
@@ -23,8 +23,8 @@ Scores are “right of total”. “New faces only” leaves out people the test
 | T1 | Drill | 5:00 | Time ran out | 54 questions, 34 right, 9 of 12 learned | 9 of 12 | 9 of 12 | 5 | 4 | |
 | T2 | Flashcards | 2:03 | Tester (“I'm ready for the test”) | 53 card views, 28 answers shown | 6 of 12 | 6 of 12 | 5 | 3 | |
 | T2 | Drill | 4:31 | Learned all 12 | 55 questions, 37 right, 12 of 12 learned | 12 of 12 | 12 of 12 | 4 | 4 | |
-| T3 | Flashcards | | | | | | | | |
-| T3 | Drill | | | | | | | | |
+| T3 | Flashcards | 5:00 | Time ran out | 42 card views, 41 answers shown | 10 of 12 | 10 of 12 | 3 | 2 | |
+| T3 | Drill | 4:00 | Learned all 12 | 53 questions, 36 right, 12 of 12 learned | 12 of 12 | 12 of 12 | 5 | 3 | |
 | T4 | Flashcards | | | | | | | | |
 | T4 | Drill | | | | | | | | |
 
@@ -32,8 +32,8 @@ Scores are “right of total”. “New faces only” leaves out people the test
 | --- | --- | --- | --- | --- | --- |
 | T1 | Drill | “Drill, it really hammers you with repetition and tests your weaknesses.” (typed in the app; agreed to be quoted anonymously) | 0 | 0 (automatic scoring rechecked, no changes needed) | None |
 | T2 | Drill | “Drill is a lot easier to use, and sort of force you to really do repetition. Flashcards has its own usages though. I want to say that there is a quality-of-life change you should make: in Blitz's Round 1 multiple choice, if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” (typed in the app; “Blitz” means Drill; agreed to be quoted anonymously) | 0 | 0 (automatic scoring rechecked, no changes needed) | None |
-| T3 | | | | | |
-| T4 | | | | | |
+| T3 | Drill | No note typed. Moderator's account: she had few comments and also liked Drill (relayed, not her words) | 0 | 0 (automatic scoring rechecked, no changes needed; see “Manbrough” below) | |
+| T4 | Not run | | | | |
 
 ### What T1's numbers show (facts from the result; no interpretation yet)
 
@@ -65,56 +65,78 @@ Scores are “right of total”. “New faces only” leaves out people the test
 - **Device:** a computer, not a phone. The product is meant for phones.
 - Raw result: [p3-data/T2.txt](p3-data/T2.txt) and [p3-data/T2-rounds.csv](p3-data/T2-rounds.csv).
 
-## 3. Summary (copy from “All results”): as of T1–T2; update if more testers run
+### What T3's numbers show (facts from the result)
+
+- **Recorded as tester number 1.** The tester-number box starts at the next number *on that browser*, and this browser
+  hadn't run the test before, so it showed 1. T3 therefore got T1's order and sets (Flashcards with set 1, then Drill
+  with set 2). The order matches the plan for T3; only the sets differ. The raw file still says “T1”; this log calls
+  the session T3.
+- **T3 used the full 5:00 on Flashcards** (42 card views, the answer shown 41 times), unlike T1 and T2, and scored
+  10 of 12. **Drill: 12 of 12, all faces learned in 4:00**, so less study time than Flashcards and a higher score.
+- **Ease was lower for Flashcards** (3 vs. 5), and so was “sure” (2 vs. 3).
+- **One borderline answer:** “Manbrough” for Jace Yarbrough is two letters off, and the rule allows one. It's kept as
+  wrong, consistent with T1 and T2. Counting it would make Flashcards 11 of 12 and change no conclusion.
+- **Device:** a computer, not a phone.
+- Raw result: [p3-data/T3.txt](p3-data/T3.txt) and [p3-data/T3-rounds.csv](p3-data/T3-rounds.csv).
+
+## 3. Summary (copy from “All results”): final, T1–T3
 
 | | Flashcards | Drill |
 | --- | --- | --- |
-| Testers (complete sessions) | 2 | 2 |
-| Names right per tester | T1 2 of 12 · T2 6 of 12 | T1 9 of 12 · T2 12 of 12 |
-| Share right, new faces only | 8 of 24 (33%) | 21 of 24 (88%) |
-| Median study time | 1:25 (0:48, 2:03; both stopped early) | 4:46 (5:00 time ran out, 4:31 all learned) |
-| Average ease (1–5) | 5.0 | 4.5 |
-| Average “sure” (1–5) | 3.0 | 4.0 |
+| Testers (complete sessions) | 3 | 3 |
+| Names right per tester | T1 2 · T2 6 · T3 10 (of 12) | T1 9 · T2 12 · T3 12 (of 12) |
+| Share right, new faces only | 18 of 36 (50%) | 33 of 36 (92%) |
+| Median study time | 2:03 (0:48 and 2:03 stopped early; 5:00 time ran out) | 4:31 (5:00 time ran out; 4:31 and 4:00 all learned) |
+| Average ease (1–5) | 4.3 (5, 5, 3) | 4.7 (5, 4, 5) |
+| Average “sure” (1–5) | 2.7 (3, 3, 2) | 3.7 (4, 4, 3) |
 | Latest retest, new faces only | not run | not run |
 
-- Did better with (share of new faces right): Drill 2 · Flashcards 0 · same 0
-- Would open on the Metro: Drill 2 · Flashcards 0 · no preference 0
-- Went first: Flashcards 1 · Drill 1
+- Did better with (share of new faces right): Drill 3 · Flashcards 0 · same 0
+- Would open on the Metro: Drill 3 · Flashcards 0 · no preference 0
+- Went first: Flashcards 2 · Drill 1
 
-**Study time is the main caveat.** Both testers stopped Flashcards early by their own choice and studied with Drill
-about three times as long. Per minute of study, the two were close: names right per minute were 2.5 and 2.9 with
-Flashcards and 1.8 and 2.7 with Drill (a rough measure, since learning doesn't add up evenly by the minute). So these
-results show that **testers kept practising with Drill until the names stuck, and stopped Flashcards before they had**.
-They don't show that Drill teaches faster per minute. Both testers said the same in their own words: T1 “overconfidence
-… went through all of them and choked”, T2 “sort of force you to really do repetition”.
+**Study time, the main caveat, after three testers.** T1 and T2 stopped Flashcards early by their own choice and studied
+with Drill about three times as long. T3 is the exception: she used all 5:00 on Flashcards and still did better with
+Drill, which she finished in 4:00. Names right per minute of study were 2.5, 2.9 and 2.0 with Flashcards, and 1.8, 2.7
+and 3.0 with Drill (a rough measure, since learning doesn't add up evenly by the minute). So these results show that
+**all three recalled more after Drill. For two of them, much of the difference came from practising longer with
+Drill, after stopping Flashcards early. T3 did better with Drill even with less time.** They don't show that Drill is
+faster per minute in general. The testers' own words point the same way: T1 “overconfidence … went through all of them
+and choked”, T2 “sort of force you to really do repetition”.
+
+**Face sets don't explain it.** Drill beat Flashcards on both sets: on set 1, Drill 12 (T2) vs. Flashcards 2 (T1) and
+10 (T3); on set 2, Drill 9 (T1) and 12 (T3) vs. Flashcards 6 (T2).
 
 ## 4. Expected vs. actual (PRD §4.3)
 
 | Hypothesis | Expected | Actual | Held? |
 | --- | --- | --- | --- |
-| H1: more new faces right after Drill | Drill's share higher, for most testers | Higher for both testers: 9 vs. 2 and 12 vs. 6 of 12 (88% vs. 33% pooled). Drill also got about three times the study time | Yes, with the study-time caveat |
-| H2: Flashcards feel easier; confidence after Flashcards runs ahead of the score | Flashcards ease ≥ Drill ease; Flashcards “sure” ≥ Drill “sure” | Ease: Flashcards 5 and 5, Drill 5 and 4. “Sure”: Flashcards 3 and 3, Drill 4 and 4. The rating is asked after the test, so it can't show overconfidence during study; T1 described that in words | Ease: yes. Confidence rating: no. Overconfidence: described by T1 only |
+| H1: more new faces right after Drill | Drill's share higher, for most testers | Higher for all three testers: 9 vs. 2, 12 vs. 6, 12 vs. 10 of 12 (92% vs. 50% pooled). T1 and T2 spent about three times as long on Drill; T3 spent less | Yes, with the study-time caveat |
+| H2: Flashcards feel easier; confidence after Flashcards runs ahead of the score | Flashcards ease ≥ Drill ease; Flashcards “sure” ≥ Drill “sure” | Ease: Flashcards 5, 5, 3 vs. Drill 5, 4, 5 (averages 4.3 vs. 4.7). “Sure”: Flashcards 3, 3, 2 vs. Drill 4, 4, 3. The rating is asked after the test, so it can't show overconfidence during study; T1 described that in words, and T1 and T2 stopped Flashcards early | No on both ratings. Overconfidence during study: described by T1 |
 | H3: the gap holds on the retest | Same direction a day or more later | Not tested: no retest was run (decided 2026-12-13, after T1) | — |
 
 **Decision rule result** (from the plan, §6: Drill recommended / Flashcards recommended / no clear winner): **Drill
-recommended**, as of T1–T2. All three conditions hold: Drill did better for 2 of 2 testers; the pooled share is 54 points
-higher (10 needed); Drill's average ease is 4.5 (3 needed).
+recommended** (final, three testers). All three conditions hold: Drill did better for 3 of 3 testers; the pooled share
+is 42 points higher (10 needed); Drill's average ease is 4.7 (3 needed).
 
-**What this does not show:** that Drill is faster per minute (see the study-time caveat in §3); anything about recall a
-day or more later (no retest); results for a larger or broader group (two testers, one on a computer). With three testers in all, the rotation is
-incomplete: Flashcards goes first for T1 and T3, Drill only for T2. The typed test
+**What this does not show:** that Drill is faster per minute in general (see the study-time caveat in §3); anything
+about recall a day or more later (no retest); results for a larger or broader group (three testers; one works on the
+Hill, one is a friend whose role wasn't stated; two used a computer, not a phone). The rotation is incomplete: Flashcards
+went first for T1 and T3, Drill only for T2, and Drill had face set 2 twice (T3 was recorded as tester number 1). Two
+Drill scores were 12 of 12, the maximum, so the test can't show how much further ahead Drill might be. The typed test
 may also favour Drill, which practises typing (plan §12).
 
 ## 5. Problems observed (the source for the improvement)
 
 | Tester | Version / screen | What happened (observed, not guessed) | Hint needed? | How often |
 | --- | --- | --- | --- | --- |
-| T1 | Flashcards, study | Ended study at 0:48 after about one pass (16 card views, 11 answers shown), rated ease 5, then typed 2 of 12 names. Asked why: “overconfidence … went through all of them and choked”; also tired | No | 2 of 2 testers stopped Flashcards early (see T2) |
-| T1 | Drill, study | Ran out of time with 9 of 12 faces learned (54 questions, 34 right) | No | 1 of 1 |
-| T1 | Drill, test | Typed “Gallrein” for Brent Taylor (and correctly for Ed Gallrein): two faces in the same set mixed up | No | 2 of 2 testers mixed up Taylor and Gallrein (see T2) |
-| T2 | Drill, step 1 (pick the name) | Asked in the note for more time to read after a right answer: “if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” Confirmed in the code: a right answer moves on by itself after 1.3 seconds; a wrong one waits for Continue | No | 1 of 2 |
-| T2 | Flashcards, study | Ended study at 2:03 of 5:00 after about four quick passes (53 card views), then typed 6 of 12 names | No | 2 of 2 stopped early |
-| T2 | Flashcards, test | Typed “Taylor” for Ed Gallrein and Bob Brooks, left Brent Taylor blank | No | 2 of 2 mixed up Taylor and Gallrein |
+| T1 | Flashcards, study | Ended study at 0:48 after about one pass (16 card views, 11 answers shown), rated ease 5, then typed 2 of 12 names. Asked why: “overconfidence … went through all of them and choked”; also tired | No | 2 of 3 testers stopped Flashcards early (T2 too; T3 used the full 5:00) |
+| T1 | Drill, study | Ran out of time with 9 of 12 faces learned (54 questions, 34 right) | No | 1 of 3 (T2 and T3 learned all 12) |
+| T1 | Drill, test | Typed “Gallrein” for Brent Taylor (and correctly for Ed Gallrein): two faces in the same set mixed up | No | 2 of 3 testers mixed up Taylor and Gallrein (T2 too; T3 got both right) |
+| T2 | Drill, step 1 (pick the name) | Asked in the note for more time to read after a right answer: “if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” Confirmed in the code: a right answer moves on by itself after 1.3 seconds; a wrong one waits for Continue | No | Raised by 1 of 3 |
+| T2 | Flashcards, study | Ended study at 2:03 of 5:00 after about four quick passes (53 card views), then typed 6 of 12 names | No | 2 of 3 stopped early |
+| T2 | Flashcards, test | Typed “Taylor” for Ed Gallrein and Bob Brooks, left Brent Taylor blank | No | 2 of 3 mixed up Taylor and Gallrein |
+| T3 | Flashcards, test | Typed “Manbrough” for Jace Yarbrough (two letters off; scored wrong by the one-letter rule) and left Sam Forstag blank | | 1 of 3 |
 | | | | | |
 
 ## 6. One improvement from this testing (PRD §5.1)
