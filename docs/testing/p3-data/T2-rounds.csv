@@ -1,0 +1,3 @@
+tester,session_id,round,version,face_set,study_seconds,study_ended,cards_or_questions,answers_shown_or_right,drill_learned,test_right,test_total,right_excluding_known_before,total_excluding_known_before,test_seconds,ease_1_5,confidence_1_5,preference,latest_retest_right_excluding_known_before,latest_retest_total_excluding_known_before,device,started,completed
+T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,1,drill,1,271,learned,55,37,12,12,12,12,12,122,4,4,drill,,,pointer,2026-12-13T15:58:46.707Z,2026-12-13T16:11:56.346Z
+T2,002c62b1-a1fb-4ae4-a2f7-16ae07caea7a,2,flashcards,2,123,ready,53,28,,6,12,6,12,72,5,3,drill,,,pointer,2026-12-13T15:58:46.707Z,2026-12-13T16:11:56.346Z
