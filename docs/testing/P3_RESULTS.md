@@ -10,7 +10,7 @@ words as you wrote them down. Leave a cell blank rather than estimate. Plan, met
 | --- | --- | --- | --- | --- | --- |
 | T1 | In person (moderated) | Works on the Hill (same person as I1 in Prototype 2) | Touch screen | 2026-12-13 04:09–04:19 UTC (11:09 PM Eastern on Dec 12) | Flashcards (set 1) → Drill (set 2) |
 | T2 | In person (moderated) | A friend (role not stated; count as a proxy in the write-up unless they meet members of Congress for work) | Computer (mouse or trackpad), not a phone | 2026-12-13 15:58–16:11 UTC (10:58 AM Eastern) | Drill (set 1) → Flashcards (set 2) |
-| T3 | | A friend (count as a proxy in the write-up) | Computer (mouse or trackpad), not a phone | 2026-12-13 21:01–21:13 UTC (4:01 PM Eastern) | Flashcards (set 1) → Drill (set 2). The site recorded tester number 1, so T3 got T1's sets; planned was Flashcards (set 2) → Drill (set 1) |
+| T3 | In person (moderated) | A friend (count as a proxy in the write-up) | Computer (mouse or trackpad), not a phone | 2026-12-13 21:01–21:13 UTC (4:01 PM Eastern) | Flashcards (set 1) → Drill (set 2). The site recorded tester number 1, so T3 got T1's sets; planned was Flashcards (set 2) → Drill (set 1) |
 | T4 | Not run | Owner decided on 2026-12-13 to stop after T3 | | | (would have been Drill, set 2 → Flashcards, set 1) |
 
 ## 2. Per-tester results (from each tester's results screen)
