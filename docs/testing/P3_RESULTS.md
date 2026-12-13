@@ -61,7 +61,7 @@ Scores are “right of total”. “New faces only” leaves out people the test
 | Median study time | | |
 | Average ease (1–5) | | |
 | Average “sure” (1–5) | | |
-| Latest retest, new faces only | | |
+| Latest retest, new faces only | not run | not run |
 
 - Did better with (share of new faces right): Drill __ · Flashcards __ · same __
 - Would open on the Metro: Drill __ · Flashcards __ · no preference __
@@ -73,7 +73,7 @@ Scores are “right of total”. “New faces only” leaves out people the test
 | --- | --- | --- | --- |
 | H1: more new faces right after Drill | Drill's share higher, for most testers | | |
 | H2: Flashcards feel easier; confidence after Flashcards runs ahead of the score | Flashcards ease ≥ Drill ease; Flashcards “sure” ≥ Drill “sure” | | |
-| H3: the gap holds on the retest | Same direction a day or more later | | |
+| H3: the gap holds on the retest | Same direction a day or more later | Not tested: no retest was run (decided 2026-12-13, after T1) | — |
 
 **Decision rule result** (from the plan, §6: Drill recommended / Flashcards recommended / no clear winner):
 

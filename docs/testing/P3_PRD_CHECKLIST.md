@@ -29,7 +29,7 @@ share the folder with the instructor and submit the link on Canvas.
 1. **Sunday:** approve the merge to `main` so the live site has the test. Do a 5-minute practice run on `#demo-test`.
 2. **Sunday evening or Monday morning:** run T1–T4 (about 20 minutes each). Two testers is the minimum; four gives a
    full rotation. Remote testers can do it on their own phones and send **Copy results** back.
-3. **Monday afternoon:** retest everyone you can (both sets, no study). If it's less than a day later, say so.
+3. **No delayed retest** (decided 2026-12-13). List it under limitations: scores show recall right after studying.
 4. **Monday:** paste or export the results, fill [P3_RESULTS.md](P3_RESULTS.md), and pick one observed problem. Claude
    builds the fix; retest that one thing. Then Claude drafts the two-page PRD from the evidence, keeping what testers
    said apart from what's assumed.

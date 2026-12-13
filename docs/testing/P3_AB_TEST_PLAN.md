@@ -44,7 +44,7 @@ Two-word surnames count from their last word or from both (“Wilpert”, “von
   Roediger & Karpicke, 2006, *Psychological Science*) points the same way. **Verify the citation before using it in the PRD.**
 - **H2:** Flashcards feel easier (higher ease rating), and testers feel at least as sure after Flashcards as after
   Drill, even if they score lower. If so, people's sense of “I know this” overstates what they'll recall.
-- **H3:** the gap holds, or grows, on a retest a day or more later.
+- **H3:** the gap holds, or grows, on a retest a day or more later. **Not run: on 2026-12-13, after T1, the owner decided to skip the retest because of the Monday deadline, so H3 is untested.**
 - **Could go the other way:** in five minutes Flashcards can show all 12 faces several times, while Drill is slower per
   face and may not get through all 12. Flashcards also suit I1's “snappy and quick”. If Flashcards win or tie, that is
   a real result, not a failed test.
@@ -55,7 +55,7 @@ Two-word surnames count from their last word or from both (“Wilpert”, “von
 | --- | --- | --- |
 | **Names right, new faces only** | Typed test after each round: each of the 12 faces once, in random order, no feedback. Scored by the rule above; the moderator can override a wrong call (marked “changed by moderator”). Faces the tester knew before are left out. | **Primary** |
 | Names right, all faces | Same test, including faces known before | Secondary |
-| Retest, new faces only | Both sets, 24 faces, no study, a day or more later | Secondary (closest to “recognize them next week”) |
+| Retest, new faces only | Both sets, 24 faces, no study, a day or more later | Secondary (closest to “recognize them next week”). **Not run** (see H3) |
 | Study time used | Minutes until the tester tapped **I'm ready for the test**, Drill finished, or 5:00 ran out | Secondary |
 | Ease | “How easy was [version] to use?” 1 (very hard) to 5 (very easy) | Secondary |
 | Confidence | “How sure are you that you'd recognize these 12 people next week?” 1–5 | Secondary; compared with the score |
@@ -100,7 +100,7 @@ Two-word surnames count from their last word or from both (“Wilpert”, “von
 - **Flashcards stay the recommended way** if Flashcards win on the same three terms.
 - **Anything else is “no clear winner”:** keep both and say so. Preference and testers' reasons decide which one the
   home page lists first.
-- **If the retest disagrees with the same-day test,** report both. The retest weighs more, because it is closer to
+- **If the retest disagrees with the same-day test,** report both. (No retest was run, so this clause doesn't apply.) The retest weighs more, because it is closer to
   recognizing someone at a hearing next week.
 - **Sample size:** with 2–4 testers this shows a direction, not proof. Report raw counts per tester and no p-values.
 
@@ -135,7 +135,10 @@ the first half of a two-part surname such as “Avila”). Tap **Download CSV** 
 and give the next person the same tester number, so the rotation stays balanced. Only complete sessions count in the
 summary.
 
-## 8. Retest (a day or more later)
+## 8. Retest (a day or more later): optional, not run in this study
+
+Not run: on 2026-12-13, after T1, the owner decided to skip the retest because of the Monday deadline. The decision rule rests on the same-day test, so it is unaffected.
+The site still offers the retest if it's wanted later.
 
 On the same phone: `#congress-test` → **Results on this device** → **Open** the tester → **Retest now: both sets, no study**.
 They see all 24 faces once and type the names. Nothing is shown until the end. If the deadline doesn't allow a full day,
@@ -170,6 +173,7 @@ the browser until someone copies or downloads them.
 - **The test is typed, which is closer to Drill's step 2 than to Flashcards.** Flashcards also ask “Who is this?”, but
   the answer is said silently, not typed. Typing is still the most direct check of recall that the site can score.
   The rules go easy on spelling (last name only, one letter off, moderator overrides), but this may favour Drill.
+- **No delayed retest.** Scores show recall right after studying, not a day or a week later.
 - **Five minutes and 12 faces** is a small slice of 131 people and of real study time.
 - **Novelty:** Drill is new, while flashcards are familiar from Quizlet. Preference may reflect that.
 - **Sets aren't identical in difficulty.** Set 1 has two two-word surnames, set 2 has one, and some faces are better
