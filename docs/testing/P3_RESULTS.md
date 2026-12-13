@@ -9,9 +9,9 @@ words as you wrote them down. Leave a cell blank rather than estimate. Plan, met
 | Tester | Moderated or remote | Who they are (role only, e.g. “Hill intern”, “classmate as proxy”) | Device | Date | Order (from the site) |
 | --- | --- | --- | --- | --- | --- |
 | T1 | In person (moderated) | Works on the Hill (same person as I1 in Prototype 2) | Touch screen | 2026-12-13 04:09–04:19 UTC (11:09 PM Eastern on Dec 12) | Flashcards (set 1) → Drill (set 2) |
-| T2 | | | Computer (mouse or trackpad), not a phone | 2026-12-13 15:58–16:11 UTC (10:58 AM Eastern) | Drill (set 1) → Flashcards (set 2) |
+| T2 | In person (moderated) | A friend (role not stated; count as a proxy in the write-up unless they meet members of Congress for work) | Computer (mouse or trackpad), not a phone | 2026-12-13 15:58–16:11 UTC (10:58 AM Eastern) | Drill (set 1) → Flashcards (set 2) |
 | T3 | | | | | Flashcards (set 2) → Drill (set 1) |
-| T4 | | | | | Drill (set 2) → Flashcards (set 1) |
+| T4 | Not run | Owner decided on 2026-12-13 to stop after T3 | | | (would have been Drill, set 2 → Flashcards, set 1) |
 
 ## 2. Per-tester results (from each tester's results screen)
 
@@ -31,7 +31,7 @@ Scores are “right of total”. “New faces only” leaves out people the test
 | Tester | Would open on the Metro | Why (their words, with consent) | Knew before (count) | Moderator overrides (count, why) | Hints given |
 | --- | --- | --- | --- | --- | --- |
 | T1 | Drill | “Drill, it really hammers you with repetition and tests your weaknesses.” (typed in the app; agreed to be quoted anonymously) | 0 | 0 (automatic scoring rechecked, no changes needed) | None |
-| T2 | Drill | “Drill is a lot easier to use, and sort of force you to really do repetition. Flashcards has its own usages though. I want to say that there is a quality-of-life change you should make: in Blitz's Round 1 multiple choice, if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” (typed in the app; “Blitz” means Drill; confirm consent to quote) | 0 | 0 (automatic scoring rechecked, no changes needed) | |
+| T2 | Drill | “Drill is a lot easier to use, and sort of force you to really do repetition. Flashcards has its own usages though. I want to say that there is a quality-of-life change you should make: in Blitz's Round 1 multiple choice, if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” (typed in the app; “Blitz” means Drill; agreed to be quoted anonymously) | 0 | 0 (automatic scoring rechecked, no changes needed) | None |
 | T3 | | | | | |
 | T4 | | | | | |
 
@@ -101,7 +101,8 @@ recommended**, as of T1–T2. All three conditions hold: Drill did better for 2 
 higher (10 needed); Drill's average ease is 4.5 (3 needed).
 
 **What this does not show:** that Drill is faster per minute (see the study-time caveat in §3); anything about recall a
-day or more later (no retest); results for a larger or broader group (two testers, one on a computer). The typed test
+day or more later (no retest); results for a larger or broader group (two testers, one on a computer). With three testers in all, the rotation is
+incomplete: Flashcards goes first for T1 and T3, Drill only for T2. The typed test
 may also favour Drill, which practises typing (plan §12).
 
 ## 5. Problems observed (the source for the improvement)
@@ -111,9 +112,9 @@ may also favour Drill, which practises typing (plan §12).
 | T1 | Flashcards, study | Ended study at 0:48 after about one pass (16 card views, 11 answers shown), rated ease 5, then typed 2 of 12 names. Asked why: “overconfidence … went through all of them and choked”; also tired | No | 2 of 2 testers stopped Flashcards early (see T2) |
 | T1 | Drill, study | Ran out of time with 9 of 12 faces learned (54 questions, 34 right) | No | 1 of 1 |
 | T1 | Drill, test | Typed “Gallrein” for Brent Taylor (and correctly for Ed Gallrein): two faces in the same set mixed up | No | 2 of 2 testers mixed up Taylor and Gallrein (see T2) |
-| T2 | Drill, step 1 (pick the name) | Asked in the note for more time to read after a right answer: “if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” Confirmed in the code: a right answer moves on by itself after 1.3 seconds; a wrong one waits for Continue | | 1 of 2 |
-| T2 | Flashcards, study | Ended study at 2:03 of 5:00 after about four quick passes (53 card views), then typed 6 of 12 names | | 2 of 2 stopped early |
-| T2 | Flashcards, test | Typed “Taylor” for Ed Gallrein and Bob Brooks, left Brent Taylor blank | | 2 of 2 mixed up Taylor and Gallrein |
+| T2 | Drill, step 1 (pick the name) | Asked in the note for more time to read after a right answer: “if you get an option correct, it barely gives you time to read over the response, whereas if you get it wrong, then you only get the option to read.” Confirmed in the code: a right answer moves on by itself after 1.3 seconds; a wrong one waits for Continue | No | 1 of 2 |
+| T2 | Flashcards, study | Ended study at 2:03 of 5:00 after about four quick passes (53 card views), then typed 6 of 12 names | No | 2 of 2 stopped early |
+| T2 | Flashcards, test | Typed “Taylor” for Ed Gallrein and Bob Brooks, left Brent Taylor blank | No | 2 of 2 mixed up Taylor and Gallrein |
 | | | | | |
 
 ## 6. One improvement from this testing (PRD §5.1)
