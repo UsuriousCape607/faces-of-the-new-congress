@@ -97,7 +97,7 @@ They don't show that Drill teaches faster per minute. Both testers said the same
 | H3: the gap holds on the retest | Same direction a day or more later | Not tested: no retest was run (decided 2026-12-13, after T1) | — |
 
 **Decision rule result** (from the plan, §6: Drill recommended / Flashcards recommended / no clear winner): **Drill
-recommended**, as of T1–T2. All three conditions hold: Drill did better for 2 of 2 testers; the pooled share is 55 points
+recommended**, as of T1–T2. All three conditions hold: Drill did better for 2 of 2 testers; the pooled share is 54 points
 higher (10 needed); Drill's average ease is 4.5 (3 needed).
 
 **What this does not show:** that Drill is faster per minute (see the study-time caveat in §3); anything about recall a
