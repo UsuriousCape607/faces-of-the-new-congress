@@ -4,6 +4,7 @@ import type { QuizDirection } from "../lib/filters";
 import type { Progress } from "../lib/useProgress";
 import { isCorrect, scoreQuiz, type Answer, type Quiz } from "../lib/quiz";
 import { plural } from "../lib/format";
+import { haptic } from "../lib/haptic";
 import { seatLabel } from "../lib/states";
 import Icon from "./Icon";
 import PersonFacts from "./PersonFacts";
@@ -31,12 +32,6 @@ interface Props {
   announce: (msg: string) => void;
 }
 
-/** A light tap for a right answer, a double buzz for a miss, on phones that support it; fired with the visual change. */
-function haptic(correct: boolean) {
-  try {
-    if (window.matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(correct ? 12 : [16, 60, 16]);
-  } catch { /* unsupported: the visual and screen-reader feedback still happen */ }
-}
 
 export default function QuizView({ session, people, progress, onChange, onRetry, onReviewMissed, onHome, announce }: Props) {
   const { quiz, index } = session;

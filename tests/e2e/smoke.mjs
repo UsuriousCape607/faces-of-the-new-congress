@@ -81,8 +81,8 @@ try {
   const houseReal = carded.filter((r) => r.chamber === "House" && r.entry_status !== "chamber-switch").length;
   await page.click(".segmented label:has-text('House reps')");
   check("House reps: Study says it covers only House reps", (await page.textContent(".start-actions .btn-primary .btn-sub")).trim() === `${houseReal} House reps`);
-  check("House reps: Quick quiz says it draws only from House reps", (await page.textContent(".start-actions .btn:not(.btn-primary) .btn-sub")).trim() === `10 questions from ${houseReal} House reps`);
-  await page.click(".start-actions .btn:not(.btn-primary)");
+  check("House reps: Quick quiz says it draws only from House reps", (await page.textContent(".start-actions .btn:has-text('Quick quiz') .btn-sub")).trim() === `10 questions from ${houseReal} House reps`);
+  await page.click(".start-actions .btn:has-text('Quick quiz')");
   await page.waitForSelector(".choice");
   check("House reps quiz: the header names the scope", (await page.textContent(".view-title")).includes("House reps"));
   await page.goto(BASE);
@@ -212,7 +212,7 @@ try {
 
   // 7. Quiz: shuffled choices keyed by record ID, feedback, missed cards → review.
   await page.click(".segmented label:has-text('Everyone')");
-  await page.click(".start-actions .btn:not(.btn-primary)");
+  await page.click(".start-actions .btn:has-text('Quick quiz')");
   await page.waitForSelector(".choice");
   const total = Number((await page.textContent(".quiz .counter")).match(/of (\d+)/)[1]);
   check("quiz offers four names", (await page.$$(".choice")).length === 4);
@@ -269,7 +269,7 @@ try {
   await page.waitForSelector(".summary");
   await page.click(".mini-seg label:has-text('Name → face')");
   check("direction toggle shows the chosen direction", ((await page.getAttribute(".mini-seg label:has-text('Name → face')", "class")) ?? "").includes("is-on"));
-  await page.click(".start-actions .btn:not(.btn-primary)");
+  await page.click(".start-actions .btn:has-text('Quick quiz')");
   await page.waitForSelector(".face-choice img");
   check("quiz header names the direction", (await page.textContent(".view-title")).includes("name → face"));
   const ids = await page.locator(".face-choice").evaluateAll((els) => els.map((e) => e.dataset.id));
@@ -291,7 +291,7 @@ try {
   for (let k = 0; k < 4; k++) {
     await page.goto(`${BASE}#demo`);
     await page.waitForSelector(".summary");
-    await page.click(".start-actions .btn:not(.btn-primary)");
+    await page.click(".start-actions .btn:has-text('Quick quiz')");
     await page.waitForSelector(".choice");
     orders.add((await page.$$eval(".choice", (els) => els.map((e) => e.dataset.id))).join());
   }

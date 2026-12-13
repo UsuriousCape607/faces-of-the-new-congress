@@ -11,8 +11,9 @@
     "validate": "vite-node scripts/validate-roster.ts",
     "portraits:demo": "node scripts/make-demo-portraits.mjs",
     "artifact": "node scripts/make-artifact-page.mjs",
-    "test:e2e": "node tests/e2e/smoke.mjs",
-    "test:fixture": "node tests/e2e/fixture-cases.mjs"
+    "test:e2e": "node tests/e2e/smoke.mjs && node tests/e2e/abtest.mjs",
+    "test:fixture": "node tests/e2e/fixture-cases.mjs",
+    "test-sets": "vite-node scripts/print-test-sets.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.1",

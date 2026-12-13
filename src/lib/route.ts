@@ -1,11 +1,12 @@
 import type { DeckKey } from "../types";
 
-export type View = "home" | "study" | "quiz" | "browse" | "credits";
+export type View = "home" | "study" | "quiz" | "drill" | "browse" | "credits" | "test";
 export interface Route { deck: DeckKey; view: View }
-const VIEWS: View[] = ["study", "quiz", "browse", "credits"];
+const VIEWS: View[] = ["study", "quiz", "drill", "browse", "credits", "test"];
 
 /**
- * Plain hash names (they survive being shared as links): "#congress", "#congress-study", "#demo", "#demo-quiz" …
+ * Plain hash names (they survive being shared as links): "#congress", "#congress-study", "#demo", "#demo-quiz",
+ * "#congress-drill", "#congress-test" (the Prototype 3 user test) …
  * Older "#/demo/quiz" links still work. Anything else (e.g. "#about") is the real deck's home.
  */
 export function parseHash(hash: string): Route {

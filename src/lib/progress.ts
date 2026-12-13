@@ -4,13 +4,13 @@
 
 import type { CardStatus } from "../types";
 
-const PREFIX = "faces-new-congress:v1";
+export const PREFIX = "faces-new-congress:v1";
 export const progressKey = (deckId: string) => `${PREFIX}:progress:${deckId}`;
 export const studiedKey = (deckId: string) => `${PREFIX}:studied:${deckId}`;
 
-type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+export type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-function store(kind: "local" | "session"): StorageLike | null {
+export function store(kind: "local" | "session"): StorageLike | null {
   try {
     return kind === "local" ? window.localStorage : window.sessionStorage;
   } catch {
@@ -18,7 +18,7 @@ function store(kind: "local" | "session"): StorageLike | null {
   }
 }
 
-function readJson(s: StorageLike | null, key: string): unknown {
+export function readJson(s: StorageLike | null, key: string): unknown {
   if (!s) return null;
   try {
     const v = s.getItem(key);
@@ -28,7 +28,7 @@ function readJson(s: StorageLike | null, key: string): unknown {
   }
 }
 
-function writeJson(s: StorageLike | null, key: string, value: unknown): void {
+export function writeJson(s: StorageLike | null, key: string, value: unknown): void {
   try {
     s?.setItem(key, JSON.stringify(value));
   } catch {

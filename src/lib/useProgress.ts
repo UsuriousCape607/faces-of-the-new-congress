@@ -59,3 +59,22 @@ export function useProgress(deck: LoadedDeck | undefined): Progress {
 
   return { status, studied, setStatus, markStudied, addToReview, reset };
 }
+
+/**
+ * The same interface kept in memory only: used by test rounds, so marks made during a user test never change the
+ * tester's (or the moderator's) saved study progress.
+ */
+export function useMemoryProgress(): Progress {
+  const [status, setStatusMap] = useState<Record<string, CardStatus>>({});
+  const [studied, setStudied] = useState<ReadonlySet<string>>(new Set());
+  const setStatus = useCallback((id: string, s: CardStatus | null) => setStatusMap((prev) => {
+    const next = { ...prev };
+    if (s) next[id] = s;
+    else delete next[id];
+    return next;
+  }), []);
+  const addToReview = useCallback((add: readonly string[]) => setStatusMap((prev) => ({ ...prev, ...Object.fromEntries(add.map((id) => [id, "review" as CardStatus])) })), []);
+  const markStudied = useCallback((id: string) => setStudied((prev) => (prev.has(id) ? prev : new Set(prev).add(id))), []);
+  const reset = useCallback(() => { setStatusMap({}); setStudied(new Set()); }, []);
+  return { status, studied, setStatus, markStudied, addToReview, reset };
+}

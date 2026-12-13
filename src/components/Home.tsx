@@ -3,6 +3,7 @@ import type { LoadedDeck, Person } from "../types";
 import type { Progress } from "../lib/useProgress";
 import { applyFilters, inScope, parsePlace, scopeCount, searchPeople, type Filters, type ViewFilter } from "../lib/filters";
 import { QUIZ_LENGTH } from "../lib/quiz";
+import { DRILL_ROUND } from "../lib/drill";
 import { plural } from "../lib/format";
 import { ordinal, seatLabel, stateName } from "../lib/states";
 import AboutDeck from "./AboutDeck";
@@ -15,11 +16,12 @@ interface Props {
   setFilters: (f: Filters) => void;
   onStudy: (ids: string[], opts?: { firstId?: string }) => void;
   onQuiz: (ids: string[]) => void;
+  onDrill: (ids: string[]) => void;
   onBrowse: () => void;
   onDemo: () => void;
 }
 
-export default function Home({ deck, progress, filters, setFilters, onStudy, onQuiz, onBrowse, onDemo }: Props) {
+export default function Home({ deck, progress, filters, setFilters, onStudy, onQuiz, onDrill, onBrowse, onDemo }: Props) {
   const { meta } = deck;
   const people = useMemo(() => inScope(deck.people, filters), [deck.people, filters]);
   const switchers = deck.people.filter((p) => p.entry_status === "chamber-switch").length;
@@ -65,6 +67,7 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
   }
 
   const quizLen = Math.min(QUIZ_LENGTH, active.length);
+  const drillLen = Math.min(DRILL_ROUND, active.length);
 
   return (
     <>
@@ -139,6 +142,9 @@ export default function Home({ deck, progress, filters, setFilters, onStudy, onQ
         <div className="start-actions">
           <button className="btn btn-primary btn-big" disabled={!studyIds.length} onClick={() => onStudy(studyIds)}>
             <span>Study cards</span><span className="btn-sub">{scopeCount(filters, studyIds.length)}</span>
+          </button>
+          <button className="btn btn-big" disabled={!active.length} onClick={() => onDrill(active.map((p) => p.id))}>
+            <span>Drill</span><span className="btn-sub">{drillLen ? `Learn ${drillLen} of ${scopeCount(filters, active.length)}` : "no faces"}</span>
           </button>
           <button className="btn btn-big" disabled={!active.length} onClick={() => onQuiz(active.map((p) => p.id))}>
             <span>Quick quiz</span><span className="btn-sub">{quizLen ? `${plural(quizLen, "question")} from ${scopeCount(filters, active.length)}` : "no questions"}</span>

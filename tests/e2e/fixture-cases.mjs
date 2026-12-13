@@ -86,7 +86,7 @@ try {
     const { ctx, page } = await fresh();
     await page.goto(`${BASE}#fixture`);
     await page.waitForSelector(".summary");
-    await page.click(".start-actions .btn:not(.btn-primary)");
+    await page.click(".start-actions .btn:has-text('Quick quiz')");
     for (let q = 1; q <= 3; q++) {
       await page.waitForSelector(".choice:not([disabled])");
       const rec = await current(page);
@@ -112,7 +112,7 @@ try {
     const { ctx, page } = await fresh();
     await page.goto(`${BASE}#fixture`);
     await page.waitForSelector(".summary");
-    await page.click(".start-actions .btn:not(.btn-primary)");
+    await page.click(".start-actions .btn:has-text('Quick quiz')");
     for (let q = 1; q <= 3; q++) {
       await page.waitForSelector(".choice:not([disabled])");
       const rec = await current(page);
@@ -148,7 +148,7 @@ try {
     await page.goto(`${BASE}#fixture`);
     await page.waitForSelector(".summary");
     log("C", "Review queue size", "1 card in Review again", `${await homeStat(page, 3)} in Review again`, (await homeStat(page, 3)) === 1);
-    await page.click(".start-actions .btn:not(.btn-primary)");
+    await page.click(".start-actions .btn:has-text('Quick quiz')");
     for (let q = 1; q <= 3; q++) {
       await page.waitForSelector(".choice:not([disabled])");
       const rec = await current(page);
@@ -185,7 +185,7 @@ try {
     const leaked = ["Morgan Council", "Taylor Nowhere", "Quinn Unverified"].filter((n) => body.includes(n));
     log("D", "No invented identity", "No failed record's name shown as a card or fact", leaked.length ? `shown: ${leaked.join(", ")}` : "none of the failed records' names appear on the page", leaked.length === 0);
     await page.screenshot({ path: `${SHOTS}/case-d-flagged.png`, fullPage: true });
-    await page.click(".start-actions .btn:not(.btn-primary)");
+    await page.click(".start-actions .btn:has-text('Quick quiz')");
     await page.waitForSelector(".choice");
     const qNames = (await page.locator(".choice .choice-name").allTextContents()).map(clean).sort();
     log("D", "Excluded from the quiz", "Quiz uses only the 2 valid records", `choices: ${qNames.join(" / ")}`, qNames.join() === "Avery Example,Casey Placeholder");
